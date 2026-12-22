@@ -131,3 +131,21 @@ só por superfície inexistente, conferido ao vivo nesta passada.
   runbook; tracing distribuído é N/A sem serviço próprio em rede e
   log estruturado vale onde há serviço, sem dado pessoal.
 - ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo de ML ou IA e sem conjunto de dados publicado; regras determinísticas com fonte, data e validade vigiadas por frescor. Veredito determinístico auditável dispensa cartão de modelo, e a avaliação humana amostral vale para mudança de regra, registrada no cartão de dados quando houver conjunto.
+
+## Revalidacao ESP-15 a ESP-21 (22/12/2026, passada das 16:30)
+
+Conferencia ao vivo sobre o HEAD d4749f3a10 (arvore remota, workflows e
+check-runs verdes), frente E do lote de 22/12. Correcao aplicada nesta
+passada onde faltava, um commit por repo. Veredito sem prova nao conta:
+cada linha cita o arquivo ou job conferido.
+
+- ESP-15 Performance: PASSA. `scripts/performance-budget.mjs` e job Gate visual (console + axe + visual + performance) verde no HEAD.
+- ESP-16 Acessibilidade: PASSA. axe no job Gate visual, `scripts/axe-check.mjs` e `scripts/teclado-check.mjs`.
+- ESP-17 Codigo limpo e higiene: PASSA. job lint + testes + build verde, lint e typecheck checkJs.
+- ESP-18 Documentacao e DX: PASSA. README com exemplo executavel em
+  bloco de codigo, SECURITY.md, CHANGELOG.md e CONTRIBUTING.md na raiz
+  e `llms.txt` criado nesta passada na raiz do repositorio, com links
+  para as paginas em Markdown (baseline A159).
+- ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX (anchore/sbom-action) e attestations write, job SBOM (CycloneDX) verde; drill de rollback N/A itemizado sem servico operado.
+- ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `docs/RUNBOOK.md`, `docs/INCIDENT-RESPONSE.md` e security.txt publicado.
+- ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo, ML ou IA propria, veredito deterministico auditavel.
