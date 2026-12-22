@@ -4,9 +4,9 @@ Cada camada com ferramenta real e comando, ou N/A justificado por superfície in
 
 | Camada | Ferramenta real / comando / N/A |
 | --- | --- |
-| Unidade | Vitest, `npm test` (`tests/regras.test.js`, `tests/store-validators.test.js`: canal, motivo, prazos 7/30/90, promessa, acordo, veredito, adversarial). 108 testes no nascimento |
+| Unidade | Vitest, `npm test` (`tests/regras.test.js`, `tests/store-validators.test.js`: canal, motivo, prazos 7/30/90, promessa, acordo, veredito, adversarial). 112 testes no nascimento |
 | Coverage com threshold (A81) | `npm run test:coverage`, Vitest + provider v8; medido no nascimento: linhas 100, branches 100, funções 100, statements 100; thresholds ratchet 99/99/99/99 em `vitest.config.js` (meta: manter o medido ou acima) |
-| Mutação (A83) | StrykerJS, `npm run test:mutation`, `stryker.conf.json` com `break` 92, medido no nascimento e registrado no log do lote; workflow agendado semanal + manual (`.github/workflows/mutacao.yml`) |
+| Mutação (A83) | StrykerJS, `npm run test:mutation`, `stryker.conf.json` com `break` 92 (medido no nascimento: 95,62%, 851 mortos, 39 sobreviventes, 0 sem cobertura, 890 mutantes; golden completo de saída em `tests/golden-completo.test.js`); workflow agendado semanal + manual (`.github/workflows/mutacao.yml`) |
 | Componente/estados (A95) | `tests/ui-estados.test.js` (jsdom): sucesso dentro/promessa/acordo/confira/vencido/escalada, carregando, vazio, erro, payload XSS como texto |
 | Integração | `avaliar` + relatório + store juntos; export/import JSON round-trip testado |
 | Contrato/API | N/A, não há API; contrato interno é o esquema JSON de exportação, validado em `importarCasos`/`normalizarEntrada` |

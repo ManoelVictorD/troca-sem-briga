@@ -20,7 +20,7 @@ Axe-core no Chromium real, 3 viewports x tela inicial e resultado, zero violaç�
 
 ## AUD-05 Front-end - PASSA
 
-Estado derivado do núcleo puro `avaliar()`; salvos relidos do storage a cada renderização. Zero `innerHTML` (trava + teste), zero `fetch` (nenhum dado sai do aparelho, travado em teste), zero mensagem de console no fluxo completo (A39), arquivos de UI abaixo de 520 linhas. Erro de storage/clipboard/importação degrada com mensagem, sem tela branca. 108 testes verdes, coverage linhas 100 / branches 100 / funções 100 / statements 100 com thresholds ratchet.
+Estado derivado do núcleo puro `avaliar()`; salvos relidos do storage a cada renderização. Zero `innerHTML` (trava + teste), zero `fetch` (nenhum dado sai do aparelho, travado em teste), zero mensagem de console no fluxo completo (A39), arquivos de UI abaixo de 520 linhas. Erro de storage/clipboard/importação degrada com mensagem, sem tela branca. 112 testes verdes, coverage linhas 100 / branches 100 / funções 100 / statements 100 com thresholds ratchet.
 
 ## AUD-06 Back-end - N/A por superfície inexistente
 
