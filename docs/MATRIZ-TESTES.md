@@ -40,6 +40,6 @@ Cada camada com ferramenta real e comando, ou N/A justificado por superfície in
 | Smoke | Uptime 200 + bundle + CSP; console-check a cada push |
 | i18n | pt-BR completo (datas, linguagem simples); sem outro idioma no escopo |
 | Conformidade LGPD | Minimização: nenhum dado pessoal enviado; salvo só no aparelho, apagável/exportável pela pessoa |
-| Pentest dedicado | GAP nomeado: sem pentest externo registrado; DAST semanal + teste adversário interno (`docs/TESTE-ADVERSARIO.md`) cobrem a superfície estática; dono Pôti, reavaliar a cada mudança de superfície |
+| Pentest dedicado | Pentest interno dedicado executado em 22/12/2026 contra o site ao vivo e a superfície local, registrado em `docs/TESTE-ADVERSARIO.md` (seção "Pentest interno dedicado"): caminhos sensíveis 404, traversal recusado, métodos de escrita 405, HSTS e CSP conferidos, frame-buster servido, zero sinks de XSS, fuzz verde. Sem pentest externo: superfície é PWA estático sem backend, login ou pagamento; DAST semanal ZAP com `fail_action: true` (`zap.yml`) e teste adversário automatizado cobrem a regressão. Dono Pôti, reexecutar a cada mudança de superfície |
 | Firmware/HIL | N/A, sem firmware nem hardware |
 | Testes antecipatórios (A109) | Metamórfico/diferencial no fuzz (invariantes), golden de relatório/veredito, combinatorial de sinais nos testes de regras; race/DST/proveniência/IA-eval/rollback = N/A por superfície inexistente (sem concorrência, sem datas de negócio, sem IA, sem release) |
