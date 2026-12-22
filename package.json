@@ -1,0 +1,51 @@
+{
+  "description": "Verificação guiada e 100% local da troca de presente: arrependimento em 7 dias fora da loja, defeito em 30 dias (não durável) ou 90 dias (durável), loja física sem obrigação por tamanho ou cor e promessa de troca que obriga, com fonte e data em cada regra, lista de conferência e texto pronto. PWA offline, tudo local, sem pedir senha, ferramenta educativa.",
+  "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.3.0",
+    "knip": "6.57.0",
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.66.0",
+    "pngjs": "^7.0.0",
+    "typescript": "5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "license": "MIT",
+  "name": "troca-sem-briga",
+  "overrides": {
+    "minimatch": "^11.0.8",
+    "qs": "^6.16.1"
+  },
+  "private": true,
+  "scripts": {
+    "axe-check": "node scripts/axe-check.mjs",
+    "build": "vite build",
+    "check:frescor": "node scripts/check-frescor.mjs",
+    "console-check": "node scripts/console-check.mjs",
+    "design-lint": "node scripts/design-lint.mjs",
+    "dev": "vite",
+    "format-check": "node scripts/format-check.mjs",
+    "fuzz": "node scripts/fuzz.mjs",
+    "gate-visual": "node scripts/gate-visual.mjs",
+    "knip": "knip",
+    "links": "node scripts/verificar-links.mjs",
+    "lint": "node scripts/lint-real.mjs",
+    "perf-budget": "node scripts/performance-budget.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:mutation": "stryker run",
+    "typecheck": "tsc --noEmit",
+    "visual-check": "node scripts/visual-regression.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

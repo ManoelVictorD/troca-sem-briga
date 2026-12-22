@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manoelvictord.github.io/troca-sem-briga/sitemap.xml

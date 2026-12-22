@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Troca Sem Briga - 7, 30 ou 90 dias para trocar o presente?</title>
+<meta name="description" content="Presente de Natal vira briga porque ninguém sabe se o prazo é 7, 30 ou 90 dias, nem quando a loja pode recusar. Confira aqui, no seu aparelho, qual regra vale para o seu caso, até quando, o que levar e o texto pronto para pedir a troca. Grátis, offline, sem cadastro e sem pedir senha.">
+<meta name="theme-color" content="#3d1d4e">
+<!--
+  CSP via meta (GitHub Pages não permite header). Sem a diretiva de
+  framing: ela só vale por header e o navegador emite mensagem no
+  console (baseline A39). A proteção contra framing é o frame-buster
+  em JS (frame-buster.js), registrado no THREAT-MODEL.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="Troca Sem Briga">
+<meta property="og:description" content="Verificação guiada e 100% local da troca de presente: arrependimento em 7 dias fora da loja, defeito em 30 ou 90 dias, loja física sem obrigação por tamanho ou cor, com fonte e data em cada regra.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Troca Sem Briga", "url": "https://manoelvictord.github.io/troca-sem-briga/", "description": "Confira qual prazo vale para trocar o presente: 7 dias de arrependimento fora da loja, 30 dias de defeito em produto não durável, 90 dias em durável, e quando a loja física pode recusar tamanho ou cor. Grátis, offline, sem cadastro e sem pedir senha.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="balcao-topo">
+  <div class="balcao-grade">
+    <div class="etiqueta" role="img" aria-label="Etiqueta de presente pendurada por um cordão, com os carimbos dos prazos de troca: 7 dias de arrependimento fora da loja, 30 dias de defeito em produto não durável e 90 dias em produto durável">
+      <span class="etiqueta-cordao" aria-hidden="true"></span>
+      <p class="etiqueta-depara" aria-hidden="true">De: quem deu com carinho<br>Para: quem precisa trocar sem briga</p>
+      <p class="etiqueta-nome" aria-hidden="true">Troca<br>Sem Briga</p>
+      <ul class="carimbos" aria-hidden="true">
+        <li class="carimbo carimbo-7"><strong>7</strong><span>dias de arrependimento fora da loja</span></li>
+        <li class="carimbo carimbo-30"><strong>30</strong><span>dias de defeito, não durável</span></li>
+        <li class="carimbo carimbo-90"><strong>90</strong><span>dias de defeito, durável</span></li>
+      </ul>
+    </div>
+    <div class="balcao-texto">
+      <p class="balcao-kicker">Troca de presente · regras conferidas em 18/12/2026</p>
+      <h1>O prazo é 7, 30 ou 90 dias?<span>Depende de onde comprou e do motivo.</span></h1>
+      <p class="balcao-sub">Os Procons alertaram em <strong>18/12/2026</strong>: na compra pela internet, o arrependimento é de <strong>7 dias</strong> do recebimento; defeito tem <strong>30 dias</strong> em produto não durável e <strong>90</strong> em durável; e a <strong>loja física não é obrigada</strong> a trocar tamanho ou cor. Confira o seu caso aqui, com a regra citada e a data limite calculada.</p>
+      <nav class="balcao-nav" aria-label="Navegação principal">
+        <a href="#conferir">Conferir meu caso</a>
+        <a href="#salvos">Conferências salvas</a>
+        <a href="#fontes">Fontes e datas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" class="coluna-balcao">
+  <section id="conferir" class="balcao" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir" class="titulo-secao">Conte o caso, passo a passo</h2>
+    <form id="form-conferencia" novalidate>
+      <ol class="trilha-passos">
+      <li class="passo-form">
+        <fieldset class="campo-opcoes">
+          <legend><span class="passo-num">1</span> Onde o presente foi comprado?</legend>
+          <label class="opcao"><input type="radio" name="canal" value="internet"> Pela internet (site ou aplicativo)</label>
+          <label class="opcao"><input type="radio" name="canal" value="fora-da-loja"> Fora da loja (telefone, catálogo ou vendedor)</label>
+          <label class="opcao"><input type="radio" name="canal" value="loja-fisica"> Na loja física, vendo o produto</label>
+        </fieldset>
+      </li>
+
+      <li class="passo-form">
+        <fieldset class="campo-opcoes">
+          <legend><span class="passo-num">2</span> Qual é o motivo da troca?</legend>
+          <label class="opcao"><input type="radio" name="motivo" value="arrependimento"> Tamanho, cor ou gosto (sem defeito)</label>
+          <label class="opcao"><input type="radio" name="motivo" value="defeito"> Veio com defeito ou parou de funcionar</label>
+        </fieldset>
+      </li>
+
+      <li class="passo-form">
+        <fieldset class="campo-opcoes">
+          <legend><span class="passo-num">3</span> O produto é durável ou não durável?</legend>
+          <label class="opcao"><input type="radio" name="tipoProduto" value="duravel"> Durável (roupa, eletro, brinquedo, móvel)</label>
+          <label class="opcao"><input type="radio" name="tipoProduto" value="nao-duravel"> Não durável (alimento, cosmético, flor)</label>
+          <label class="opcao"><input type="radio" name="tipoProduto" value="nao-sei"> Não sei classificar</label>
+        </fieldset>
+      </li>
+
+      <li class="passo-form">
+        <div class="campo">
+          <label for="data-base"><span class="passo-num">4</span> Quando você recebeu o presente?</label>
+          <input id="data-base" name="dataBase" type="date" autocomplete="off">
+          <p class="ajuda">O prazo conta do recebimento. Se o defeito é oculto e só apareceu depois, informe a data em que ele apareceu e marque o item 8.</p>
+        </div>
+      </li>
+
+      <li class="passo-form">
+        <fieldset class="campo-opcoes">
+          <legend><span class="passo-num">5</span> Você tem nota fiscal ou cupom de troca?</legend>
+          <label class="opcao"><input type="radio" name="nota" value="sim"> Tenho nota fiscal ou cupom de troca</label>
+          <label class="opcao"><input type="radio" name="nota" value="nao"> Não tenho nota nem cupom</label>
+          <label class="opcao"><input type="radio" name="nota" value="nao-sei"> Não sei onde está</label>
+        </fieldset>
+      </li>
+
+      <li class="passo-form">
+        <fieldset class="campo-opcoes">
+          <legend><span class="passo-num">6</span> Como estão a embalagem e a etiqueta?</legend>
+          <label class="opcao"><input type="radio" name="embalagem" value="intacta"> Embalagem e etiqueta intactas</label>
+          <label class="opcao"><input type="radio" name="embalagem" value="aberta"> Abri a embalagem, sem usar</label>
+          <label class="opcao"><input type="radio" name="embalagem" value="usado"> Já usei ou danifiquei alguma parte</label>
+        </fieldset>
+      </li>
+
+      <li class="passo-form">
+        <fieldset class="campo-opcoes">
+          <legend><span class="passo-num">7</span> A loja prometeu troca?</legend>
+          <label class="opcao"><input type="radio" name="promessa" value="sim"> Prometeu (cupom, etiqueta ou anúncio)</label>
+          <label class="opcao"><input type="radio" name="promessa" value="nao"> Não prometeu troca</label>
+          <label class="opcao"><input type="radio" name="promessa" value="nao-sei"> Não sei se prometeu</label>
+        </fieldset>
+      </li>
+
+      <li class="passo-form">
+        <fieldset class="campo-opcoes">
+          <legend><span class="passo-num">8</span> Marque o que também aconteceu</legend>
+          <label class="opcao"><input type="checkbox" id="essencial" name="essencial"> É produto essencial e o defeito impede o uso (geladeira, celular de trabalho)</label>
+          <label class="opcao"><input type="checkbox" id="defeito-oculto" name="defeitoOculto"> O defeito é oculto: só apareceu depois do uso</label>
+        </fieldset>
+        <fieldset class="campo-opcoes">
+          <legend>Você já pediu a troca?</legend>
+          <label class="opcao"><input type="radio" name="situacao" value="ainda-nao"> Ainda não pedi a troca</label>
+          <label class="opcao"><input type="radio" name="situacao" value="loja-recusou"> A loja já recusou</label>
+          <label class="opcao"><input type="radio" name="situacao" value="ofereceu-credito"> A loja ofereceu crédito ou vale</label>
+        </fieldset>
+      </li>
+
+      <li class="passo-form">
+        <div class="campo-duplo">
+          <div class="campo">
+            <label for="produto"><span class="passo-num">9</span> Produto (opcional, para o texto pronto)</label>
+            <input id="produto" name="produto" type="text" maxlength="60" autocomplete="off" placeholder="ex.: camiseta tamanho M">
+          </div>
+          <div class="campo">
+            <label for="loja">Loja (opcional)</label>
+            <input id="loja" name="loja" type="text" maxlength="60" autocomplete="off" placeholder="ex.: Loja do Centro">
+          </div>
+        </div>
+        <p class="ajuda">Produto e loja só entram no texto pronto e ficam neste aparelho. Nada é enviado para servidor nenhum.</p>
+      </li>
+      </ol>
+
+      <div class="saida-form">
+        <p id="erro-form" class="erro" role="alert" hidden></p>
+        <button type="submit" class="botao-balcao">Conferir meu prazo</button>
+        <button type="button" id="botao-exemplo" class="botao-secundario">Ver um exemplo</button>
+      </div>
+    </form>
+    <div id="resultado" aria-live="polite" aria-busy="true"><div class="estado-carregando" data-estado="carregando" role="status"><div class="skeleton skeleton-etiqueta" aria-hidden="true"></div><p>Carregando a etiqueta do resultado…</p></div></div>
+  </section>
+
+  <section id="salvos" class="balcao" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos" class="titulo-secao">Conferências salvas neste aparelho</h2>
+    <p class="ajuda">Salvas só aqui, no seu navegador. Nada é enviado para servidor nenhum.</p>
+    <div id="lista-salvos"></div>
+    <div class="acoes-salvos">
+      <button type="button" id="exportar" class="botao-secundario">Exportar salvos (.json)</button>
+      <label class="botao-secundario rotulo-arquivo" for="importar">Importar salvos</label>
+      <input type="file" id="importar" accept="application/json,.json" class="oculto">
+    </div>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+  </section>
+
+  <section id="fontes" class="balcao" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes" class="titulo-secao">De onde vem cada regra</h2>
+    <ul class="fontes">
+      <li><strong>Arrependimento em 7 dias:</strong> Procon de Passo Fundo, 18/12/2026, e Código de Defesa do Consumidor, Lei 8.078/1990, art. 49: compra fora do estabelecimento (internet, telefone, catálogo) pode ser desfeita em 7 dias corridos do recebimento, com devolução dos valores pagos.</li>
+      <li><strong>Defeito em 30 ou 90 dias:</strong> Procon Sorriso, dezembro/2026, e Código de Defesa do Consumidor, arts. 18 e 26: 30 dias para produto não durável e 90 dias para durável, da entrega ou, no defeito oculto, de quando ele aparece.</li>
+      <li><strong>Loja física e tamanho ou cor:</strong> Procon de Passo Fundo, 18/12/2026: a loja física não é obrigada a trocar produto sem defeito por tamanho, cor ou gosto. Vale a política da loja ou a promessa feita na venda.</li>
+      <li><strong>Promessa obriga:</strong> Código de Defesa do Consumidor, art. 30: cupom, etiqueta ou anúncio prometendo troca integra o contrato e deve ser cumprido nas condições anunciadas.</li>
+      <li><strong>Conserto em até 30 dias:</strong> Código de Defesa do Consumidor, art. 18: no defeito, o fornecedor tem até 30 dias para consertar; se não consertar, o consumidor escolhe troca, devolução ou abatimento. Produto essencial pode exigir solução imediata.</li>
+      <li><strong>Se a loja recusar:</strong> orientação dos Procons, dezembro/2026: registre no Procon da sua cidade e em consumidor.gov.br, com protocolo, nota, fotos e mensagens guardadas.</li>
+    </ul>
+    <p class="aviso-educativo">Ferramenta educativa e gratuita, sem vínculo com loja, Procon ou governo. Ela não decide pela loja, não coleta dados e nunca pede senha, CPF ou cartão. Quem confirma o caso é a loja e, na recusa, o Procon da sua cidade. Regras conferidas em 22/12/2026, com alertas dos Procons de 18/12/2026.</p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Troca Sem Briga: 7 dias fora da loja, 30 ou 90 no defeito, acordo na loja física. Regra, prazo e texto pronto, tudo no seu aparelho.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="erro">O Troca Sem Briga precisa de JavaScript para funcionar: toda a conferência é local, no seu aparelho.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
