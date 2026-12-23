@@ -42,7 +42,7 @@
 }
 @font-face {
   font-family: "Reserva"; /* design-lint-allow: face de reserva metrica da fonte embutida */
-  src: local("Arial"), local("Liberation Sans"), local("Arimo");
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Arimo Bold");
   font-weight: 700; /* design-lint-allow: descriptor da face de reserva */
   ascent-override: 90.5%;
   descent-override: 21.2%;
@@ -59,7 +59,7 @@
 }
 @font-face {
   font-family: "Reserva Noto"; /* design-lint-allow: face de reserva metrica da fonte embutida */
-  src: local("Noto Sans");
+  src: local("Noto Sans Bold");
   font-weight: 700; /* design-lint-allow: descriptor da face de reserva */
   size-adjust: 95.23%;
   ascent-override: 90.5%;
