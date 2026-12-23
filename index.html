@@ -18,6 +18,8 @@
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <script src="./frame-buster.js"></script>
 <script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./src/styles.css">
 <link rel="stylesheet" href="elevacao-a11y.css">
 <meta property="og:title" content="Troca Sem Briga">
@@ -154,13 +156,13 @@
         <button type="button" id="botao-exemplo" class="botao-secundario">Ver um exemplo</button>
       </div>
     </form>
-    <div id="resultado" aria-live="polite" aria-busy="true"><div class="estado-carregando" data-estado="carregando" role="status"><div class="skeleton skeleton-etiqueta" aria-hidden="true"></div><p>Carregando a etiqueta do resultado…</p></div></div>
+    <div id="resultado" aria-live="polite" aria-busy="false"><div class="estado-vazio" data-estado="vazio"><p>Nenhuma conferência ainda. Conte onde comprou, o motivo e a data do recebimento, e o resultado aparece aqui: qual regra vale, até quando, o que levar e o texto pronto para pedir a troca.</p></div></div>
   </section>
 
   <section id="salvos" class="balcao" aria-labelledby="titulo-salvos">
     <h2 id="titulo-salvos" class="titulo-secao">Conferências salvas neste aparelho</h2>
     <p class="ajuda">Salvas só aqui, no seu navegador. Nada é enviado para servidor nenhum.</p>
-    <div id="lista-salvos"></div>
+    <div id="lista-salvos"><p class="estado-vazio" data-estado="vazio">Nada salvo ainda. Faça uma conferência e toque em "Salvar esta conferência".</p></div>
     <div class="acoes-salvos">
       <button type="button" id="exportar" class="botao-secundario">Exportar salvos (.json)</button>
       <label class="botao-secundario rotulo-arquivo" for="importar">Importar salvos</label>

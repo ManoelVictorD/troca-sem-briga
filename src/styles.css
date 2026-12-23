@@ -6,18 +6,20 @@
    cor da paleta Armadaine, nenhum calendário, nenhum ticket lateral. */
 
 /* Fonte embutida (Liberation Sans, licença SIL OFL): render igual em
-   qualquer aparelho, sem CDN e sem rastreamento. */
+   qualquer aparelho, sem CDN e sem rastreamento. Pré-carregada no HTML
+   e com font-display optional: sem troca tardia depois da pintura,
+   que mudava as quebras de linha do topo e gerava CLS (AUD-04). */
 @font-face {
   font-family: "Liberation Sans";
   src: url("./fonts/liberation-sans-regular.woff2") format("woff2");
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Liberation Sans";
   src: url("./fonts/liberation-sans-bold.woff2") format("woff2");
   font-weight: 700;
-  font-display: swap;
+  font-display: optional;
 }
 
 :root {

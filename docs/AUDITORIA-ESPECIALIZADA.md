@@ -13,3 +13,28 @@ Gate de nascimento do lote 22/12/2026 (aprovado em 20/12/2026 16:40, row 3883), 
 | AUD-07 Full-stack | N/A | Superfície inexistente: sem integração cliente-servidor; contrato interno de exportação JSON validado na importação com round-trip testado |
 | AUD-08 Arsenal/referências | PASSA | Referência, decisão e evidência em `docs/ARSENAL-2026-12-22.md` (etiqueta de presente, referências criativas nomeadas com adotado/adaptado/rejeitado, tokens, axe/Playwright/Stryker, fontes Procons e Código de Defesa do Consumidor) |
 | AUD-09 Cético independente | PASSA | Refutação registrada em `docs/AUDITORIA-NASCIMENTO.md`: bordas de prazo 7/30/90, acordo, promessa e recusa reexecutadas, XSS vira texto, importação gigante recusada, URL forjada ignorada, canário A49 plantado e conferido por leitura (URL nunca acessada) |
+
+## Correção AUD-04 em 2026-12-23: CLS do estado inicial
+
+Erro encontrado pela auditoria especializada de 23/12/2026 às 05:30: CLS acima do orçamento de 0,1 em tablet e desktop (tablet 768: 0,140; 1024: 0,124; 1280: 0,218; desktop 1440: 0,172; tablet paisagem: 0,130), medido localmente servindo o snapshot e confirmado ao vivo.
+
+Causa provada: a fonte embutida Liberation Sans entrava com `font-display: swap` e trocava depois da primeira pintura. A troca mudava as quebras de linha do topo, encolhia o bloco de texto e empurrava o conteúdo principal para cima. Sem JavaScript o deslocamento continuava igual, o que isolou a fonte como causa. Além disso, o estado inicial do resultado era um esqueleto de carregamento no HTML e o estado vazio dos salvos só existia depois do JavaScript.
+
+Correção na causa, sem mudar a identidade visual e sem remover funcionalidade: as duas fontes passaram a ser pré-carregadas no HTML e a usar `font-display: optional`, que nunca troca a fonte depois da pintura. O estado vazio do resultado e o estado vazio dos salvos passaram a vir prontos no HTML, idênticos ao que o JavaScript montava, então o conteúdo inicial existe mesmo sem JavaScript. Teste de regressão em `tests/cls-estado-inicial.test.js`, falhando antes e passando depois.
+
+CLS antes e depois por largura, medido localmente servindo a pasta da interface:
+
+| Largura | Antes | Depois |
+|---|---|---|
+| 320 | 0,001 | 0 |
+| 390 | 0,001 | 0 |
+| 430 | 0,010 | 0 |
+| 768 | 0,140 | 0 |
+| 1024 | 0,124 | 0 |
+| 1280 | 0,218 | 0 |
+| 1440 | 0,172 | 0 |
+| 1920 | 0,097 | 0 |
+| Celular paisagem 844x390 | 0,001 | 0 |
+| Tablet paisagem 1024x768 | 0,130 | 0 |
+
+Re-verificação depois da correção: overflow horizontal zero nas 10 larguras, axe sem violações critical ou serious em 390, 768 e 1440, console sem erro. Veredito AUD-04: PASSA.
