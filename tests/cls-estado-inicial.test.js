@@ -26,18 +26,18 @@ describe('regressao cls-estado-inicial (AUD-04 23/12/2026)', () => {
   // tem que ser metrica compativel, nunca system-ui direto.
   it('reserva metrica compativel antes de system-ui (refutacao AUD-09)', () => {
     const css = ler('src/styles.css');
-    expect(css).toContain('font-family: "Troca Sans Reserva Arial"');
+    expect(css).toContain('font-family: "Reserva"');
     expect(css).toContain('local("Arial")');
     expect(css).toContain('local("Liberation Sans")');
     expect(css).toContain('local("Arimo")');
-    expect(css).toContain('font-family: "Troca Sans Reserva Noto"');
+    expect(css).toContain('font-family: "Reserva Noto"');
     expect(css).toContain('size-adjust: 94.32%');
     expect(css).toContain('size-adjust: 95.23%');
-    expect(css.match(/ascent-override: 90.49%/g).length).toBeGreaterThanOrEqual(7);
-    expect(css.match(/descent-override: 21.19%/g).length).toBeGreaterThanOrEqual(7);
-    expect(css.match(/line-gap-override: 3.27%/g).length).toBeGreaterThanOrEqual(7);
+    expect(css.match(/ascent-override: 90.5%/g).length).toBeGreaterThanOrEqual(4);
+    expect(css.match(/descent-override: 21.2%/g).length).toBeGreaterThanOrEqual(4);
+    expect(css.match(/line-gap-override: 3.3%/g).length).toBeGreaterThanOrEqual(4);
     expect(css).not.toContain('"Liberation Sans", system-ui');
-    expect(css).toContain('"Liberation Sans", "Troca Sans Reserva Arial", "Troca Sans Reserva Noto", "Troca Sans Reserva Helvetica", system-ui, sans-serif');
+    expect(css).toContain('"Liberation Sans", "Reserva", "Reserva Noto", system-ui, sans-serif');
   });
 
   it('estado inicial presente no HTML, sem depender de JavaScript', () => {

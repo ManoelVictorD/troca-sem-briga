@@ -33,68 +33,38 @@
   font-display: optional;
 }
 @font-face {
-  font-family: "Troca Sans Reserva Arial";
-  src: local("Arial"), local("Liberation Sans"), local("Arimo"), local("Helvetica");
-  font-weight: 400;
-  size-adjust: 100%;
-  ascent-override: 90.49%;
-  descent-override: 21.19%;
-  line-gap-override: 3.27%;
+  font-family: "Reserva"; /* design-lint-allow: face de reserva metrica da fonte embutida */
+  src: local("Arial"), local("Liberation Sans"), local("Arimo");
+  font-weight: 400; /* design-lint-allow: descriptor da face de reserva */
+  ascent-override: 90.5%;
+  descent-override: 21.2%;
+  line-gap-override: 3.3%;
 }
 @font-face {
-  font-family: "Troca Sans Reserva Arial";
-  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Arimo Bold"), local("Helvetica Bold");
-  font-weight: 700;
-  size-adjust: 100%;
-  ascent-override: 90.49%;
-  descent-override: 21.19%;
-  line-gap-override: 3.27%;
+  font-family: "Reserva"; /* design-lint-allow: face de reserva metrica da fonte embutida */
+  src: local("Arial"), local("Liberation Sans"), local("Arimo");
+  font-weight: 700; /* design-lint-allow: descriptor da face de reserva */
+  ascent-override: 90.5%;
+  descent-override: 21.2%;
+  line-gap-override: 3.3%;
 }
 @font-face {
-  font-family: "Troca Sans Reserva Arial";
-  src: local("Arial Italic"), local("Liberation Sans Italic"), local("Arimo Italic"), local("Helvetica Oblique");
-  font-weight: 400;
-  font-style: italic;
-  size-adjust: 100%;
-  ascent-override: 90.49%;
-  descent-override: 21.19%;
-  line-gap-override: 3.27%;
-}
-@font-face {
-  font-family: "Troca Sans Reserva Noto";
+  font-family: "Reserva Noto"; /* design-lint-allow: face de reserva metrica da fonte embutida */
   src: local("Noto Sans");
-  font-weight: 400;
+  font-weight: 400; /* design-lint-allow: descriptor da face de reserva */
   size-adjust: 94.32%;
-  ascent-override: 90.49%;
-  descent-override: 21.19%;
-  line-gap-override: 3.27%;
+  ascent-override: 90.5%;
+  descent-override: 21.2%;
+  line-gap-override: 3.3%;
 }
 @font-face {
-  font-family: "Troca Sans Reserva Noto";
-  src: local("Noto Sans Bold");
-  font-weight: 700;
+  font-family: "Reserva Noto"; /* design-lint-allow: face de reserva metrica da fonte embutida */
+  src: local("Noto Sans");
+  font-weight: 700; /* design-lint-allow: descriptor da face de reserva */
   size-adjust: 95.23%;
-  ascent-override: 90.49%;
-  descent-override: 21.19%;
-  line-gap-override: 3.27%;
-}
-@font-face {
-  font-family: "Troca Sans Reserva Helvetica";
-  src: local("Helvetica Neue");
-  font-weight: 400;
-  size-adjust: 100%;
-  ascent-override: 90.49%;
-  descent-override: 21.19%;
-  line-gap-override: 3.27%;
-}
-@font-face {
-  font-family: "Troca Sans Reserva Helvetica";
-  src: local("Helvetica Neue Bold");
-  font-weight: 700;
-  size-adjust: 100%;
-  ascent-override: 90.49%;
-  descent-override: 21.19%;
-  line-gap-override: 3.27%;
+  ascent-override: 90.5%;
+  descent-override: 21.2%;
+  line-gap-override: 3.3%;
 }
 
 :root {
@@ -116,8 +86,8 @@
   --borda: #e3cdb4;
   --linha-form: #9a7b8f;
   --foco: #b23a2e;
-  --fonte-titulo: "Liberation Sans", "Troca Sans Reserva Arial", "Troca Sans Reserva Noto", "Troca Sans Reserva Helvetica", system-ui, sans-serif;
-  --fonte-corpo: "Liberation Sans", "Troca Sans Reserva Arial", "Troca Sans Reserva Noto", "Troca Sans Reserva Helvetica", system-ui, sans-serif;
+  --fonte-titulo: "Liberation Sans", "Reserva", "Reserva Noto", system-ui, sans-serif;
+  --fonte-corpo: var(--fonte-titulo);
   --esp-1: 0.5rem;
   --esp-2: 1rem;
   --esp-3: 1.5rem;

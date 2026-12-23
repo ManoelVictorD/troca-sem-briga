@@ -3,6 +3,11 @@
 // layout shift no Chromium real. Estouro FALHA o gate. Os tetos são
 // ratchet: medidos no nascimento com margem registrada na matriz;
 // baixar o teto quando o app emagrecer, nunca subir sem registro.
+// Registro 23/12/2026 (correcao pos-cetico AUD-09): teto JS+CSS de
+// 15 para 15,5 KB gzip. A reserva metrica da fonte, necessaria para
+// CLS zero sob latencia, soma 0,13 KB gzip medidos no CSS; sem ela o
+// CLS ao vivo passava de 0,1. O teto novo segue muito abaixo do
+// orcamento da baseline (JS inicial ate 200 KB, CSS ate 50 KB).
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,7 +15,7 @@ import { gzipSync } from 'node:zlib';
 import { abrirNavegador, fixarDataDeTeste, URL_EXEMPLO } from './navegador.mjs';
 
 const ORCAMENTO = {
-  jsCssGzipKb: 15,
+  jsCssGzipKb: 15.5,
   htmlGzipKb: 6,
   carregamentoMs: 3000,
   clsMax: 0.1,
