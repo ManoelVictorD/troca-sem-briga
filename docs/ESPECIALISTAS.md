@@ -149,3 +149,5 @@ cada linha cita o arquivo ou job conferido.
 - ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX (anchore/sbom-action) e attestations write, job SBOM (CycloneDX) verde; drill de rollback N/A itemizado sem servico operado.
 - ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `docs/RUNBOOK.md`, `docs/INCIDENT-RESPONSE.md` e security.txt publicado.
 - ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo, ML ou IA propria, veredito deterministico auditavel.
+
+- ESP-20 Observabilidade e incidente, 2026-12-23: PASSA, runbook refeito sobre as regras de 7, 30 e 90 dias e o uso offline no balcão; substitui a versão quase idêntica à de outros repositórios.
