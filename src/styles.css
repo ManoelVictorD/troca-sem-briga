@@ -7,8 +7,19 @@
 
 /* Fonte embutida (Liberation Sans, licença SIL OFL): render igual em
    qualquer aparelho, sem CDN e sem rastreamento. Pré-carregada no HTML
-   e com font-display optional: sem troca tardia depois da pintura,
-   que mudava as quebras de linha do topo e gerava CLS (AUD-04). */
+   e com font-display optional. A refutação AUD-09 de 23/12/2026 provou
+   que preload e optional sozinhos não bastam sob latência: a reserva
+   genérica (system-ui) é mais larga, muda as quebras de linha do topo
+   e a troca empurra o conteúdo principal (CLS até 0,28 com atraso).
+   Correção na causa: reserva métrica compatível. Liberation Sans é
+   metricamente idêntica a Arial, Arimo e Helvetica, então a primeira
+   reserva ocupa exatamente o mesmo espaço, linha a linha, antes e
+   depois da fonte embutida chegar. Onde só há Noto Sans, o
+   size-adjust calibrado por medição (largura do texto do topo:
+   Liberation 6910, Noto 7326 no regular e 7374 contra 7743 no
+   negrito, a 100px) iguala a largura média. ascent, descent e
+   line-gap são os valores hhea da própria Liberation Sans
+   (1854, 434 e 67 em 2048 unidades por em). */
 @font-face {
   font-family: "Liberation Sans";
   src: url("./fonts/liberation-sans-regular.woff2") format("woff2");
@@ -20,6 +31,70 @@
   src: url("./fonts/liberation-sans-bold.woff2") format("woff2");
   font-weight: 700;
   font-display: optional;
+}
+@font-face {
+  font-family: "Troca Sans Reserva Arial";
+  src: local("Arial"), local("Liberation Sans"), local("Arimo"), local("Helvetica");
+  font-weight: 400;
+  size-adjust: 100%;
+  ascent-override: 90.49%;
+  descent-override: 21.19%;
+  line-gap-override: 3.27%;
+}
+@font-face {
+  font-family: "Troca Sans Reserva Arial";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Arimo Bold"), local("Helvetica Bold");
+  font-weight: 700;
+  size-adjust: 100%;
+  ascent-override: 90.49%;
+  descent-override: 21.19%;
+  line-gap-override: 3.27%;
+}
+@font-face {
+  font-family: "Troca Sans Reserva Arial";
+  src: local("Arial Italic"), local("Liberation Sans Italic"), local("Arimo Italic"), local("Helvetica Oblique");
+  font-weight: 400;
+  font-style: italic;
+  size-adjust: 100%;
+  ascent-override: 90.49%;
+  descent-override: 21.19%;
+  line-gap-override: 3.27%;
+}
+@font-face {
+  font-family: "Troca Sans Reserva Noto";
+  src: local("Noto Sans");
+  font-weight: 400;
+  size-adjust: 94.32%;
+  ascent-override: 90.49%;
+  descent-override: 21.19%;
+  line-gap-override: 3.27%;
+}
+@font-face {
+  font-family: "Troca Sans Reserva Noto";
+  src: local("Noto Sans Bold");
+  font-weight: 700;
+  size-adjust: 95.23%;
+  ascent-override: 90.49%;
+  descent-override: 21.19%;
+  line-gap-override: 3.27%;
+}
+@font-face {
+  font-family: "Troca Sans Reserva Helvetica";
+  src: local("Helvetica Neue");
+  font-weight: 400;
+  size-adjust: 100%;
+  ascent-override: 90.49%;
+  descent-override: 21.19%;
+  line-gap-override: 3.27%;
+}
+@font-face {
+  font-family: "Troca Sans Reserva Helvetica";
+  src: local("Helvetica Neue Bold");
+  font-weight: 700;
+  size-adjust: 100%;
+  ascent-override: 90.49%;
+  descent-override: 21.19%;
+  line-gap-override: 3.27%;
 }
 
 :root {
@@ -41,8 +116,8 @@
   --borda: #e3cdb4;
   --linha-form: #9a7b8f;
   --foco: #b23a2e;
-  --fonte-titulo: "Liberation Sans", system-ui, sans-serif;
-  --fonte-corpo: "Liberation Sans", system-ui, sans-serif;
+  --fonte-titulo: "Liberation Sans", "Troca Sans Reserva Arial", "Troca Sans Reserva Noto", "Troca Sans Reserva Helvetica", system-ui, sans-serif;
+  --fonte-corpo: "Liberation Sans", "Troca Sans Reserva Arial", "Troca Sans Reserva Noto", "Troca Sans Reserva Helvetica", system-ui, sans-serif;
   --esp-1: 0.5rem;
   --esp-2: 1rem;
   --esp-3: 1.5rem;
