@@ -5,6 +5,14 @@
    resultado é um vale-troca perfurado com a fita do prazo. Nenhuma
    cor da paleta Armadaine, nenhum calendário, nenhum ticket lateral. */
 
+/* Camadas de cascata (ESP-04, 2026-12-24): ordem declarada uma
+   unica vez aqui. Regra do projeto vive em componentes; a elevacao
+   de acessibilidade vive em utilidades e vence onde precisa. Estilo
+   fora de camada so @font-face, que nao compete na cascata de
+   elementos. CSS de terceiro, se um dia entrar, entra em camada
+   propria entre base e componentes, nunca solto. */
+@layer reset, base, componentes, utilidades;
+
 /* Fonte embutida (Liberation Sans, licença SIL OFL): render igual em
    qualquer aparelho, sem CDN e sem rastreamento. Pré-carregada no HTML
    e com font-display optional. A refutação AUD-09 de 23/12/2026 provou
@@ -67,6 +75,7 @@
   line-gap-override: 3.3%;
 }
 
+@layer componentes {
 :root {
   --papel: #fff7f0;
   --papel-cartao: #fffdf9;
@@ -571,4 +580,60 @@ body {
   .aviso-educativo { border: 1px dashed CanvasText; }
   #toast { background: Canvas; color: CanvasText;
     border: 2px solid Highlight; }
+}
+
+/* Ajuda nao modal com Popover API nativa (ESP-04, 2026-12-24):
+   camada superior do navegador, fechamento leve por clique fora e
+   Escape no modo auto, sem guerra de z-index. Sem suporte, o texto
+   da ajuda aparece no fluxo e segue legivel. */
+.botao-ajuda {
+  min-height: 44px;
+  margin-top: var(--esp-1);
+  background: none;
+  border: none;
+  color: var(--coral);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.4rem 0.2rem;
+}
+.ajuda-popover {
+  max-width: min(24rem, calc(100vw - 2rem));
+  border: 2px dashed var(--linha-form);
+  border-radius: var(--raio);
+  background: var(--etiqueta);
+  color: var(--tinta);
+  padding: var(--esp-2);
+  box-shadow: var(--sombra);
+}
+.ajuda-popover p { margin: 0.4rem 0; }
+
+/* Animacao dirigida pela rolagem em CSS nativo (ESP-04, 2026-12-24):
+   a secao do balcao entra conforme aparece na area visivel, sem
+   ouvinte de rolagem em JavaScript. Sem suporte, o estado final e o
+   unico estado e nada fica escondido. Movimento reduzido desliga. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .balcao {
+      animation: balcao-entra linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    @keyframes balcao-entra {
+      from { opacity: 0.35; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+}
+
+/* View Transitions no mesmo documento (ESP-04): troca do resultado
+   suave onde houver suporte, instantanea com movimento reduzido. */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.25s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+  .botao-ajuda { transition: none; }
+}
 }

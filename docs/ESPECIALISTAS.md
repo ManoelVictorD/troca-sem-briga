@@ -151,3 +151,21 @@ cada linha cita o arquivo ou job conferido.
 - ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo, ML ou IA propria, veredito deterministico auditavel.
 
 - ESP-20 Observabilidade e incidente, 2026-12-23: PASSA, runbook refeito sobre as regras de 7, 30 e 90 dias e o uso offline no balcão; substitui a versão quase idêntica à de outros repositórios.
+
+## Passada ESP-01 a ESP-07 (24/12/2026, 06:15)
+
+Matriz conferida contra o catalogo vigente, incluidas as praticas
+inseridas de 19 a 23/12/2026, sobre a arvore resultante desta passada
+(push novo invalida o veredito afetado). Aplicado significa codigo ou
+documento genuino deste produto no repo; N/A so por superficie
+inexistente justificada.
+
+| ID | Veredito | Aplicado e verificado nesta passada |
+|---|---|---|
+| ESP-01 Produto | PASSA | OST viva, Kano nas cinco classes em tabela com hipotese sem amostra (12 candidatas), CD3 com custo de atraso, duracao e razao em ordem de grandeza declarada, pre-mortem com 5 causas, mitigacao, sinal e dono, tudo em docs/PRODUTO.md |
+| ESP-02 Arquitetura | PASSA | Mapa de contextos com linguagem e relacoes, topologia de times por modulo com carga cognitiva e mudanca paralela expandir-migrar-contrair em docs/architecture.md; saga, outbox e CQRS N/A justificados sem escrita distribuida nem assimetria |
+| ESP-03 UX/UI | PASSA | Jornada com hipotese marcada, blueprint de servico com linhas de interacao e visibilidade, percurso cognitivo passo a passo, divulgacao progressiva em dois niveis com inventario e protocolo de card sorting e tree testing sem amostra inventada, em docs/DESIGN.md |
+| ESP-04 Front-end | PASSA | Camadas de cascata com ordem declarada uma vez e regra em camada nomeada, popover nativo de ajuda no passo 3, animacao dirigida pela rolagem com @supports e movimento reduzido, View Transitions com deteccao; bfcache elegivel sem ouvinte de unload; Speculation Rules N/A sem navegacao entre documentos, so ancoras na mesma pagina |
+| ESP-05 Back-end/API | N/A | Sem servidor, API ou banco: superficie inexistente. Problem Details, 202 Accepted, oasdiff, ETag com If-Match e JSON Merge Patch sao praticas de API HTTP e nao tem onde existir aqui; o aplicavel local, validacao na borda e contrato interno, esta em ESP-02 e ESP-06 |
+| ESP-06 Dados/BI | PASSA | Contrato de dados executavel por teste de frescor, camada semantica com definicao unica das metricas locais e modelo logico dimensional com variacao lenta tipo 2 nas regras e fato sem fato na cobertura canal por motivo por tipo, em docs/DICIONARIO-DE-DADOS.md; warehouse fisico N/A sem coleta nem BI |
+| ESP-07 Mobile/PWA | PASSA | Selo Badging com contagem real de salvos e deteccao, persistencia pedida ao salvar com aviso se negada, sincronizacao periodica com permissao consultada e piso de 24 horas, shortcuts e screenshots ativos; share_target N/A pelo vetor de forja e fila Background Sync N/A sem escrita para servidor, em docs/MOBILE.md e src/lib/pwa.js com teste |

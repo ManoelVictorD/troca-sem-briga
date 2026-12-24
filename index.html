@@ -84,6 +84,12 @@
           <label class="opcao"><input type="radio" name="tipoProduto" value="nao-duravel"> Não durável (alimento, cosmético, flor)</label>
           <label class="opcao"><input type="radio" name="tipoProduto" value="nao-sei"> Não sei classificar</label>
         </fieldset>
+        <button type="button" class="botao-ajuda" popovertarget="ajuda-duravel">Durável ou não durável?</button>
+        <div id="ajuda-duravel" popover class="ajuda-popover">
+          <p><strong>Durável</strong> é o que dura e se usa muitas vezes: roupa, eletrodoméstico, brinquedo, móvel e celular. O prazo de defeito é de 90 dias.</p>
+          <p><strong>Não durável</strong> é o que se consome logo: alimento, cosmético, flor e remédio. O prazo de defeito é de 30 dias.</p>
+          <p>Na dúvida, marque "Não sei classificar": o resultado mostra os dois prazos e o que conferir.</p>
+        </div>
       </li>
 
       <li class="passo-form">

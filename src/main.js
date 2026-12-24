@@ -8,6 +8,7 @@ import { lerParametros, textoSeguro } from './lib/validators.js';
 import { lerCasos, salvarCaso, apagarCaso, exportarCasos, importarCasos } from './lib/store.js';
 import { montarRelatorio } from './lib/relatorio.js';
 import { montarResultado, montarVazio, montarErro, montarSalvos, montarCarregando } from './ui.js';
+import { atualizarSelo, pedirPersistencia, registrarSyncPeriodico } from './lib/pwa.js';
 
 const $ = (id) => /** @type {HTMLInputElement} */ (document.getElementById(id));
 const params = lerParametros(window.location.search);
@@ -63,6 +64,18 @@ function preencherFormulario(entrada) {
 }
 
 function consultar(entrada) {
+  // View Transitions no mesmo documento como melhoria progressiva:
+  // sem suporte ou com movimento reduzido, a troca e instantanea.
+  const doc = /** @type {any} */ (document);
+  const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeof doc.startViewTransition === 'function' && !reduzido) {
+    doc.startViewTransition(() => aplicarConsulta(entrada));
+    return;
+  }
+  aplicarConsulta(entrada);
+}
+
+function aplicarConsulta(entrada) {
   const destino = $('resultado');
   const hojeISO = new Date().toISOString().slice(0, 10);
   const resultado = avaliar(entrada, hojeISO);
@@ -83,6 +96,13 @@ function consultar(entrada) {
       if (r.ok) {
         renderizarSalvos();
         toast('Conferência salva neste aparelho.');
+        // Persistencia pedida no gesto de salvar: se o navegador
+        // negar, avisa que exportar e o que guarda o historico.
+        pedirPersistencia(navigator.storage).then((estado) => {
+          if (estado === 'negada') {
+            toast('Salvo. Este navegador pode apagar dados locais sob pressão de espaço: exporte para guardar.');
+          }
+        });
       } else {
         mostrarErroSalvos(r.erro);
       }
@@ -115,7 +135,10 @@ function mostrarErroSalvos(mensagem) {
 
 function renderizarSalvos() {
   const destino = $('lista-salvos');
-  destino.replaceChildren(montarSalvos(document, lerCasos(window.localStorage), {
+  const casos = lerCasos(window.localStorage);
+  // Selo do icone instalado com a contagem real de salvos; zero limpa.
+  atualizarSelo(/** @type {any} */ (navigator), casos.length);
+  destino.replaceChildren(montarSalvos(document, casos, {
     onAbrir: (caso) => {
       preencherFormulario(caso.entrada);
       consultar(caso.entrada);
@@ -204,7 +227,9 @@ function iniciar() {
   if (params.exemplo) $('botao-exemplo').click();
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
+    navigator.serviceWorker.register('./sw.js').then((registro) => {
+      registrarSyncPeriodico(registro, navigator.permissions);
+    }).catch(() => {
       // Offline é melhoria, não requisito: sem SW o app segue íntegro.
     });
   }

@@ -84,3 +84,24 @@ self.addEventListener('fetch', (event) => {
     return response;
   }).catch(() => caches.match(request, { ignoreSearch: true }).then((cached) => cached ?? caches.match('./index.html'))));
 });
+
+// Sincronizacao periodica (ESP-07, 2026-12-24): atualiza shell e
+// manifesto no cache para a regra estar fresca ao abrir, com limite
+// de duas requisicoes proprias e nenhum dado da pessoa. O registro
+// pede minInterval de 24 horas como piso, nunca promessa de horario;
+// sem a API ou sem permissao, a atualizacao ao abrir segue valendo.
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag !== 'regras-frescor') return;
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(async (cache) => {
+      for (const caminho of ['./index.html', './manifest.webmanifest']) {
+        try {
+          const resposta = await fetch(caminho, { cache: 'no-cache' });
+          if (resposta.ok) await cache.put(caminho, resposta);
+        } catch {
+          // Sem rede no fundo: o shell em cache segue servindo.
+        }
+      }
+    }),
+  );
+});
