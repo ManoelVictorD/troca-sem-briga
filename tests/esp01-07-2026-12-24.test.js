@@ -68,6 +68,8 @@ describe('ESP-07 sincronizacao periodica', () => {
   it('sem API, sem permissao, registrado e erro', async () => {
     expect(await registrarSyncPeriodico(null, null)).toBe('sem-suporte');
     expect(await registrarSyncPeriodico({}, null)).toBe('sem-suporte');
+    expect(await registrarSyncPeriodico(
+      { periodicSync: {} }, null)).toBe('sem-suporte');
     const registro = { periodicSync: { register: vi.fn(async () => {}) } };
     expect(await registrarSyncPeriodico(registro, {
       query: async () => ({ state: 'denied' }),
@@ -79,6 +81,7 @@ describe('ESP-07 sincronizacao periodica', () => {
     expect(registro.periodicSync.register).toHaveBeenCalledWith(
       'regras-frescor', { minInterval: 24 * 60 * 60 * 1000 });
     expect(await registrarSyncPeriodico(registro, null)).toBe('registrado');
+    expect(await registrarSyncPeriodico(registro, {})).toBe('registrado');
     expect(await registrarSyncPeriodico({
       periodicSync: { register: async () => { throw new Error('x'); } },
     }, null)).toBe('erro');

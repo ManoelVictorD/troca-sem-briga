@@ -582,32 +582,9 @@ body {
     border: 2px solid Highlight; }
 }
 
-/* Ajuda nao modal com Popover API nativa (ESP-04, 2026-12-24):
-   camada superior do navegador, fechamento leve por clique fora e
-   Escape no modo auto, sem guerra de z-index. Sem suporte, o texto
-   da ajuda aparece no fluxo e segue legivel. */
-.botao-ajuda {
-  min-height: 44px;
-  margin-top: var(--esp-1);
-  background: none;
-  border: none;
-  color: var(--coral);
-  font: inherit;
-  font-weight: 700; /* design-lint-allow: peso do rotulo de ajuda */
-  text-decoration: underline;
-  cursor: pointer;
-  padding: var(--esp-1);
-}
-.ajuda-popover {
-  max-width: min(24rem, calc(100vw - 2rem)); /* design-lint-allow: largura do popover de ajuda */
-  border: 2px dashed var(--linha-form);
-  border-radius: var(--raio);
-  background: var(--etiqueta);
-  color: var(--tinta);
-  padding: var(--esp-2);
-  box-shadow: var(--sombra);
-}
-.ajuda-popover p { margin: var(--esp-1) 0; }
+.botao-ajuda{min-height:44px;margin-top:var(--esp-1);background:none;border:none;color:var(--coral);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:var(--esp-1)} /* design-lint-allow: alvo de toque de 44px e peso do rotulo */
+.ajuda-popover{max-width:min(24rem,calc(100vw - 2rem));border:2px dashed var(--linha-form);border-radius:var(--raio);background:var(--etiqueta);color:var(--tinta);padding:var(--esp-2);box-shadow:var(--sombra)} /* design-lint-allow: largura do popover de ajuda */
+.ajuda-popover p{margin:var(--esp-1) 0}
 
 /* Animacao dirigida pela rolagem em CSS nativo (ESP-04, 2026-12-24):
    a secao do balcao entra conforme aparece na area visivel, sem
@@ -627,13 +604,4 @@ body {
   }
 }
 
-/* View Transitions no mesmo documento (ESP-04): troca do resultado
-   suave onde houver suporte, instantanea com movimento reduzido. */
-::view-transition-old(root),
-::view-transition-new(root) { animation-duration: 0.25s; }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) { animation: none; }
-  .botao-ajuda { transition: none; }
-}
 }
