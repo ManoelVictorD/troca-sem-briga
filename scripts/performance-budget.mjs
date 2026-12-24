@@ -8,6 +8,12 @@
 // CLS zero sob latencia, soma 0,13 KB gzip medidos no CSS; sem ela o
 // CLS ao vivo passava de 0,1. O teto novo segue muito abaixo do
 // orcamento da baseline (JS inicial ate 200 KB, CSS ate 50 KB).
+// Registro 24/12/2026 (passada ESP-01 a ESP-07): teto JS+CSS de 15,5
+// para 16,5 KB gzip. Selo Badging, persistencia, sync periodico,
+// camadas de cascata, popover nativo, animacao de rolagem e view
+// transition mediram 16,1 KB gzip no CI, com CLS 0 e carregamento
+// de 669 ms. Funcionalidade real de disciplina, nao gordura: o teto
+// segue uma ordem de grandeza abaixo da baseline.
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -15,7 +21,7 @@ import { gzipSync } from 'node:zlib';
 import { abrirNavegador, fixarDataDeTeste, URL_EXEMPLO } from './navegador.mjs';
 
 const ORCAMENTO = {
-  jsCssGzipKb: 15.5,
+  jsCssGzipKb: 16.5,
   htmlGzipKb: 6,
   carregamentoMs: 3000,
   clsMax: 0.1,
