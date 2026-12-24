@@ -232,7 +232,7 @@ body {
   border: 2px solid #f2c48d;
   border-radius: 999px;
   padding: 0.55rem 1.1rem;
-  min-height: 44px;
+  min-height: 44px; /* design-lint-allow: alvo de toque minimo de 44px */
   display: inline-flex;
   align-items: center;
   text-decoration: none;
@@ -593,13 +593,13 @@ body {
   border: none;
   color: var(--coral);
   font: inherit;
-  font-weight: 700;
+  font-weight: 700; /* design-lint-allow: peso do rotulo de ajuda */
   text-decoration: underline;
   cursor: pointer;
-  padding: 0.4rem 0.2rem;
+  padding: var(--esp-1);
 }
 .ajuda-popover {
-  max-width: min(24rem, calc(100vw - 2rem));
+  max-width: min(24rem, calc(100vw - 2rem)); /* design-lint-allow: largura do popover de ajuda */
   border: 2px dashed var(--linha-form);
   border-radius: var(--raio);
   background: var(--etiqueta);
@@ -607,7 +607,7 @@ body {
   padding: var(--esp-2);
   box-shadow: var(--sombra);
 }
-.ajuda-popover p { margin: 0.4rem 0; }
+.ajuda-popover p { margin: var(--esp-1) 0; }
 
 /* Animacao dirigida pela rolagem em CSS nativo (ESP-04, 2026-12-24):
    a secao do balcao entra conforme aparece na area visivel, sem
@@ -621,8 +621,8 @@ body {
       animation-range: entry 0% entry 40%;
     }
     @keyframes balcao-entra {
-      from { opacity: 0.35; transform: translateY(14px); }
-      to { opacity: 1; transform: none; }
+      from { transform: translateY(14px); }
+      to { transform: none; }
     }
   }
 }

@@ -69,7 +69,11 @@ function consultar(entrada) {
   const doc = /** @type {any} */ (document);
   const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (typeof doc.startViewTransition === 'function' && !reduzido) {
-    doc.startViewTransition(() => aplicarConsulta(entrada));
+    const transicao = doc.startViewTransition(() => aplicarConsulta(entrada));
+    // Transicao abortada nao e erro da pessoa nem do app: sem isto a
+    // promessa rejeitada suja o console (baseline A39).
+    transicao.ready.catch(() => {});
+    transicao.finished.catch(() => {});
     return;
   }
   aplicarConsulta(entrada);
