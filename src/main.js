@@ -73,6 +73,7 @@ function consultar(entrada) {
     // Transicao abortada nao e erro da pessoa nem do app: sem isto a
     // promessa rejeitada suja o console (baseline A39).
     transicao.ready.catch(() => {});
+    transicao.updateCallbackDone.catch(() => {});
     transicao.finished.catch(() => {});
     return;
   }
