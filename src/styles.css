@@ -6,11 +6,11 @@
    cor da paleta Armadaine, nenhum calendário, nenhum ticket lateral. */
 
 /* Camadas de cascata (ESP-04, 2026-12-24): ordem declarada uma
-   unica vez aqui. Regra do projeto vive em componentes; a elevacao
+   única vez aqui. Regra do projeto vive em componentes; a elevação
    de acessibilidade vive em utilidades e vence onde precisa. Estilo
-   fora de camada so @font-face, que nao compete na cascata de
+   fora de camada só @font-face, que não compete na cascata de
    elementos. CSS de terceiro, se um dia entrar, entra em camada
-   propria entre base e componentes, nunca solto. */
+   própria entre base e componentes, nunca solto. */
 @layer reset, base, componentes, utilidades;
 
 /* Fonte embutida (Liberation Sans, licença SIL OFL): render igual em
@@ -41,7 +41,7 @@
   font-display: optional;
 }
 @font-face {
-  font-family: "Reserva"; /* design-lint-allow: face de reserva metrica da fonte embutida */
+  font-family: "Reserva"; /* design-lint-allow: face de reserva métrica da fonte embutida */
   src: local("Arial"), local("Liberation Sans"), local("Arimo");
   font-weight: 400; /* design-lint-allow: descriptor da face de reserva */
   ascent-override: 90.5%;
@@ -49,7 +49,7 @@
   line-gap-override: 3.3%;
 }
 @font-face {
-  font-family: "Reserva"; /* design-lint-allow: face de reserva metrica da fonte embutida */
+  font-family: "Reserva"; /* design-lint-allow: face de reserva métrica da fonte embutida */
   src: local("Arial Bold"), local("Liberation Sans Bold"), local("Arimo Bold");
   font-weight: 700; /* design-lint-allow: descriptor da face de reserva */
   ascent-override: 90.5%;
@@ -57,7 +57,7 @@
   line-gap-override: 3.3%;
 }
 @font-face {
-  font-family: "Reserva Noto"; /* design-lint-allow: face de reserva metrica da fonte embutida */
+  font-family: "Reserva Noto"; /* design-lint-allow: face de reserva métrica da fonte embutida */
   src: local("Noto Sans");
   font-weight: 400; /* design-lint-allow: descriptor da face de reserva */
   size-adjust: 94.32%;
@@ -66,7 +66,7 @@
   line-gap-override: 3.3%;
 }
 @font-face {
-  font-family: "Reserva Noto"; /* design-lint-allow: face de reserva metrica da fonte embutida */
+  font-family: "Reserva Noto"; /* design-lint-allow: face de reserva métrica da fonte embutida */
   src: local("Noto Sans Bold");
   font-weight: 700; /* design-lint-allow: descriptor da face de reserva */
   size-adjust: 95.23%;
@@ -232,7 +232,7 @@ body {
   border: 2px solid #f2c48d;
   border-radius: 999px;
   padding: 0.55rem 1.1rem;
-  min-height: 44px; /* design-lint-allow: alvo de toque minimo de 44px */
+  min-height: 44px; /* design-lint-allow: alvo de toque mínimo de 44px */
   display: inline-flex;
   align-items: center;
   text-decoration: none;
@@ -540,10 +540,10 @@ body {
   .fita-decorrido, #toast { transition: none; }
 }
 
-/* Cores forcadas (ESP-16, 2026-12-23): sinal ok, atencao, impeditivo e grave, selo e vale vencido nao dependem so da cor.
+/* Cores forçadas (ESP-16, 2026-12-23): sinal ok, atenção, impeditivo e grave, selo e vale vencido não dependem só da cor.
    A paleta autoral sai e entram cores do sistema; estado e foco
-   nunca dependem so de cor ou sombra, e o ajuste de cor forcada
-   nunca e desligado. */
+   nunca dependem só de cor ou sombra, e o ajuste de cor forçada
+   nunca é desligado. */
 @media (forced-colors: active) {
   body { background: Canvas; color: CanvasText; }
   a { color: LinkText; text-decoration: underline; }
@@ -582,14 +582,14 @@ body {
     border: 2px solid Highlight; }
 }
 
-.botao-ajuda{min-height:44px;margin-top:var(--esp-1);background:none;border:none;color:var(--coral);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:var(--esp-1)} /* design-lint-allow: alvo de toque de 44px e peso do rotulo */
+.botao-ajuda{min-height:44px;margin-top:var(--esp-1);background:none;border:none;color:var(--coral);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:var(--esp-1)} /* design-lint-allow: alvo de toque de 44px e peso do rótulo */
 .ajuda-popover{max-width:min(24rem,calc(100vw - 2rem));border:2px dashed var(--linha-form);border-radius:var(--raio);background:var(--etiqueta);color:var(--tinta);padding:var(--esp-2);box-shadow:var(--sombra)} /* design-lint-allow: largura do popover de ajuda */
 .ajuda-popover p{margin:var(--esp-1) 0}
 
-/* Animacao dirigida pela rolagem em CSS nativo (ESP-04, 2026-12-24):
-   a secao do balcao entra conforme aparece na area visivel, sem
-   ouvinte de rolagem em JavaScript. Sem suporte, o estado final e o
-   unico estado e nada fica escondido. Movimento reduzido desliga. */
+/* Animação dirigida pela rolagem em CSS nativo (ESP-04, 2026-12-24):
+   a seção do balcão entra conforme aparece na área visível, sem
+   ouvinte de rolagem em JavaScript. Sem suporte, o estado final é o
+   único estado é nada fica escondido. Movimento reduzido desliga. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .balcao {

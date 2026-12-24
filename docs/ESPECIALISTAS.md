@@ -109,7 +109,7 @@ só por superfície inexistente, conferido ao vivo nesta passada.
   `CODE_OF_CONDUCT.md`, templates de issue e de pull request,
   `CHANGELOG.md` no formato Keep a Changelog e `SUPPORT.md`.
   Documentação nos quatro modos do Diátaxis declarada em
-  `docs/DOCUMENTACAO.md`, exemplo executável como está escrito,
+  `docs/DOCUMENTAÇÃO.md`, exemplo executável como está escrito,
   link relativo quebrado zero conferido por ferramenta no CI e
   onboarding pelo caminho do README em minutos. Documentação
   versionada separada é N/A sem versão pública paralela: o documento
@@ -132,40 +132,40 @@ só por superfície inexistente, conferido ao vivo nesta passada.
   log estruturado vale onde há serviço, sem dado pessoal.
 - ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo de ML ou IA e sem conjunto de dados publicado; regras determinísticas com fonte, data e validade vigiadas por frescor. Veredito determinístico auditável dispensa cartão de modelo, e a avaliação humana amostral vale para mudança de regra, registrada no cartão de dados quando houver conjunto.
 
-## Revalidacao ESP-15 a ESP-21 (22/12/2026, passada das 16:30)
+## Revalidação ESP-15 a ESP-21 (22/12/2026, passada das 16:30)
 
-Conferencia ao vivo sobre o HEAD d4749f3a10 (arvore remota, workflows e
-check-runs verdes), frente E do lote de 22/12. Correcao aplicada nesta
-passada onde faltava, um commit por repo. Veredito sem prova nao conta:
+Conferência ao vivo sobre o HEAD d4749f3a10 (árvore remota, workflows e
+check-runs verdes), frente E do lote de 22/12. Correção aplicada nesta
+passada onde faltava, um commit por repo. Veredito sem prova não conta:
 cada linha cita o arquivo ou job conferido.
 
 - ESP-15 Performance: PASSA. `scripts/performance-budget.mjs` e job Gate visual (console + axe + visual + performance) verde no HEAD.
 - ESP-16 Acessibilidade: PASSA. axe no job Gate visual, `scripts/axe-check.mjs` e `scripts/teclado-check.mjs`.
-- ESP-17 Codigo limpo e higiene: PASSA. job lint + testes + build verde, lint e typecheck checkJs.
-- ESP-18 Documentacao e DX: PASSA. README com exemplo executavel em
-  bloco de codigo, SECURITY.md, CHANGELOG.md e CONTRIBUTING.md na raiz
-  e `llms.txt` criado nesta passada na raiz do repositorio, com links
-  para as paginas em Markdown (baseline A159).
-- ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX (anchore/sbom-action) e attestations write, job SBOM (CycloneDX) verde; drill de rollback N/A itemizado sem servico operado.
+- ESP-17 Código limpo e higiene: PASSA. job lint + testes + build verde, lint e typecheck checkJs.
+- ESP-18 Documentação e DX: PASSA. README com exemplo executável em
+  bloco de código, SECURITY.md, CHANGELOG.md e CONTRIBUTING.md na raiz
+  e `llms.txt` criado nesta passada na raiz do repositório, com links
+  para as páginas em Markdown (baseline A159).
+- ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX (anchore/sbom-action) e attestations write, job SBOM (CycloneDX) verde; drill de rollback N/A itemizado sem serviço operado.
 - ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `docs/RUNBOOK.md`, `docs/INCIDENT-RESPONSE.md` e security.txt publicado.
-- ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo, ML ou IA propria, veredito deterministico auditavel.
+- ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo, ML ou IA própria, veredito determinístico auditável.
 
 - ESP-20 Observabilidade e incidente, 2026-12-23: PASSA, runbook refeito sobre as regras de 7, 30 e 90 dias e o uso offline no balcão; substitui a versão quase idêntica à de outros repositórios.
 
 ## Passada ESP-01 a ESP-07 (24/12/2026, 06:15)
 
-Matriz conferida contra o catalogo vigente, incluidas as praticas
-inseridas de 19 a 23/12/2026, sobre a arvore resultante desta passada
-(push novo invalida o veredito afetado). Aplicado significa codigo ou
-documento genuino deste produto no repo; N/A so por superficie
+Matriz conferida contra o catálogo vigente, incluídas as práticas
+inseridas de 19 a 23/12/2026, sobre a árvore resultante desta passada
+(push novo invalida o veredito afetado). Aplicado significa código ou
+documento genuíno deste produto no repo; N/A só por superfície
 inexistente justificada.
 
 | ID | Veredito | Aplicado e verificado nesta passada |
 |---|---|---|
-| ESP-01 Produto | PASSA | OST viva, Kano nas cinco classes em tabela com hipotese sem amostra (12 candidatas), CD3 com custo de atraso, duracao e razao em ordem de grandeza declarada, pre-mortem com 5 causas, mitigacao, sinal e dono, tudo em docs/PRODUTO.md |
-| ESP-02 Arquitetura | PASSA | Mapa de contextos com linguagem e relacoes, topologia de times por modulo com carga cognitiva e mudanca paralela expandir-migrar-contrair em docs/architecture.md; saga, outbox e CQRS N/A justificados sem escrita distribuida nem assimetria |
-| ESP-03 UX/UI | PASSA | Jornada com hipotese marcada, blueprint de servico com linhas de interacao e visibilidade, percurso cognitivo passo a passo, divulgacao progressiva em dois niveis com inventario e protocolo de card sorting e tree testing sem amostra inventada, em docs/DESIGN.md |
-| ESP-04 Front-end | PASSA | Camadas de cascata com ordem declarada uma vez e regra em camada nomeada, popover nativo de ajuda no passo 3, animacao dirigida pela rolagem com @supports e movimento reduzido, View Transitions com deteccao; bfcache elegivel sem ouvinte de unload; Speculation Rules N/A sem navegacao entre documentos, so ancoras na mesma pagina |
-| ESP-05 Back-end/API | N/A | Sem servidor, API ou banco: superficie inexistente. Problem Details, 202 Accepted, oasdiff, ETag com If-Match e JSON Merge Patch sao praticas de API HTTP e nao tem onde existir aqui; o aplicavel local, validacao na borda e contrato interno, esta em ESP-02 e ESP-06 |
-| ESP-06 Dados/BI | PASSA | Contrato de dados executavel por teste de frescor, camada semantica com definicao unica das metricas locais e modelo logico dimensional com variacao lenta tipo 2 nas regras e fato sem fato na cobertura canal por motivo por tipo, em docs/DICIONARIO-DE-DADOS.md; warehouse fisico N/A sem coleta nem BI |
-| ESP-07 Mobile/PWA | PASSA | Selo Badging com contagem real de salvos e deteccao, persistencia pedida ao salvar com aviso se negada, sincronizacao periodica com permissao consultada e piso de 24 horas, shortcuts e screenshots ativos; share_target N/A pelo vetor de forja e fila Background Sync N/A sem escrita para servidor, em docs/MOBILE.md e src/lib/pwa.js com teste |
+| ESP-01 Produto | PASSA | OST viva, Kano nas cinco classes em tabela com hipótese sem amostra (12 candidatas), CD3 com custo de atraso, duração e razão em ordem de grandeza declarada, pré-mortem com 5 causas, mitigação, sinal e dono, tudo em docs/PRODUTO.md |
+| ESP-02 Arquitetura | PASSA | Mapa de contextos com linguagem e relações, topologia de times por módulo com carga cognitiva e mudança paralela expandir-migrar-contrair em docs/architecture.md; saga, outbox e CQRS N/A justificados sem escrita distribuída nem assimetria |
+| ESP-03 UX/UI | PASSA | Jornada com hipótese marcada, blueprint de serviço com linhas de interação e visibilidade, percurso cognitivo passo a passo, divulgação progressiva em dois níveis com inventário e protocolo de card sorting e tree testing sem amostra inventada, em docs/DESIGN.md |
+| ESP-04 Front-end | PASSA | Camadas de cascata com ordem declarada uma vez e regra em camada nomeada, popover nativo de ajuda no passo 3, animação dirigida pela rolagem com @supports e movimento reduzido, View Transitions com detecção; bfcache elegível sem ouvinte de unload; Speculation Rules N/A sem navegação entre documentos, só âncoras na mesma página |
+| ESP-05 Back-end/API | N/A | Sem servidor, API ou banco: superfície inexistente. Problem Details, 202 Accepted, oasdiff, ETag com If-Match e JSON Merge Patch são práticas de API HTTP e não têm onde existir aqui; o aplicável local, validação na borda e contrato interno, está em ESP-02 e ESP-06 |
+| ESP-06 Dados/BI | PASSA | Contrato de dados executável por teste de frescor, camada semântica com definição única das métricas locais e modelo lógico dimensional com variação lenta tipo 2 nas regras e fato sem fato na cobertura canal por motivo por tipo, em docs/DICIONARIO-DE-DADOS.md; warehouse físico N/A sem coleta nem BI |
+| ESP-07 Mobile/PWA | PASSA | Selo Badging com contagem real de salvos e detecção, persistência pedida ao salvar com aviso se negada, sincronização periódica com permissão consultada e piso de 24 horas, shortcuts e screenshots ativos; share_target N/A pelo vetor de forja e fila Background Sync N/A sem escrita para servidor, em docs/MOBILE.md e src/lib/pwa.js com teste |

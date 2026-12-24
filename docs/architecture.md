@@ -11,8 +11,8 @@ src/lib/regras.js   núcleo puro: prazo, veredito, lista, texto pronto
 src/lib/dados.js    prazos e regras com fonte/data/validade, opções
 src/lib/validators.js  saneamento de entrada/URL
 src/lib/store.js    conferências salvas só no localStorage
-src/lib/relatorio.js   resumo em texto puro
-src/lib/pwa.js         selo, persistencia e sync periodico (ESP-07)
+src/lib/relatório.js   resumo em texto puro
+src/lib/pwa.js         selo, persistência e sync periódico (ESP-07)
 public/sw.js        service worker: só shell público + assets com hash
 scripts/            gate visual, console, axe, visual, performance, fuzz
 tests/              Vitest (unidade, estados, frescor, trava estática)
@@ -22,54 +22,54 @@ Decisões: resultado é regra determinística auditável (dentro do prazo, prome
 
 ## Mapa de contextos (inserido 2026-12-21)
 
-| Contexto delimitado | Linguagem propria | Modulos |
+| Contexto delimitado | Linguagem própria | Módulos |
 |---|---|---|
-| Conferencia | canal, motivo, tipo, promessa, veredito, data limite | src/lib/regras.js, src/lib/dados.js |
-| Guarda local | caso salvo, rotulo, exportacao, importacao | src/lib/store.js, src/lib/validators.js |
-| Apresentacao | vale-troca, carimbo, fita do prazo, texto pronto | src/ui.js, src/main.js, index.html |
-| Casca offline | shell, cache versionado, selo, sincronizacao | public/sw.js, src/lib/pwa.js |
+| Conferência | canal, motivo, tipo, promessa, veredito, data limite | src/lib/regras.js, src/lib/dados.js |
+| Guarda local | caso salvo, rótulo, exportação, importação | src/lib/store.js, src/lib/validators.js |
+| Apresentação | vale-troca, carimbo, fita do prazo, texto pronto | src/ui.js, src/main.js, index.html |
+| Casca offline | shell, cache versionado, selo, sincronização | public/sw.js, src/lib/pwa.js |
 
-Termos que mudam de significado: "prazo" na conferencia e o limite
-legal calculado; na guarda local nao ha prazo, ha data de salvamento;
-"salvo" na apresentacao e o caso guardado, nunca garantia de troca.
-Relacoes: apresentacao e cliente do nucleo de conferencia (consome o
-veredito sem recalcular regra); guarda local e conformista com o
+Termos que mudam de significado: "prazo" na conferência é o limite
+legal calculado; na guarda local não há prazo, há data de salvamento;
+"salvo" na apresentação é o caso guardado, nunca garantia de troca.
+Relações: apresentação é cliente do núcleo de conferência (consome o
+veredito sem recalcular regra); guarda local é conformista com o
 formato de entrada validado por validators.js; casca offline tem
 caminhos separados do dado da pessoa, pois nunca cacheia caso salvo.
-Direcao de influencia: regra nova nasce em dados.js e regras.js e
-desce para apresentacao; a apresentacao nunca altera regra.
+Direção de influência: regra nova nasce em dados.js e regras.js e
+desce para apresentação; a apresentação nunca altera regra.
 
 ## Topologia de times (inserido 2026-12-22)
 
-Um mantenedor so, com responsabilidades classificadas para o limite
-de codigo coincidir com o limite de responsabilidade: nucleo de
-regras e time alinhado ao fluxo (a conferencia e o fluxo); casca
-offline e testes sao plataforma (servico consumivel pelo fluxo, via
-CI e gates); classificacao juridica das fontes e subsistema
+Um mantenedor só, com responsabilidades classificadas para o limite
+de código coincidir com o limite de responsabilidade: núcleo de
+regras é time alinhado ao fluxo (a conferência é o fluxo); casca
+offline e testes são plataforma (serviço consumível pelo fluxo, via
+CI e gates); classificação jurídica das fontes é subsistema
 complicado, isolado em dados.js com fonte e data por regra; auditorias
-de especialistas sao o habilitador, em modo de facilitacao. Carga
-cognitiva avaliada antes de modulo novo: modulo novo so nasce se um
-contexto acima nao comportar a responsabilidade, como pwa.js nasceu
+de especialistas são o habilitador, em modo de facilitação. Carga
+cognitiva avaliada antes de módulo novo: módulo novo só nasce se um
+contexto acima não comportar a responsabilidade, como pwa.js nasceu
 para a casca offline sem poluir main.js.
 
-## Mudanca paralela (inserido 2026-12-23)
+## Mudança paralela (inserido 2026-12-23)
 
-Troca incompativel de formato salvo, de opcao do formulario ou de
+Troca incompatível de formato salvo, de opção do formulário ou de
 contrato interno segue expandir, migrar, contrair: primeiro aceitar a
-forma antiga e a nova ao mesmo tempo (importacao e leitura tolerantes),
-depois migrar chamadores e dados salvos de forma incremental, e so
-remover a forma antiga apos prova de uso zero nos testes e na leitura
-de casos antigos. Cada fase e publicavel e reversivel por si: voltar
-a fase anterior nao perde caso salvo. A chave troca-sem-briga:casos:v1
-so muda de versao com esse rito registrado aqui.
+forma antiga e a nova ao mesmo tempo (importação e leitura tolerantes),
+depois migrar chamadores e dados salvos de forma incremental, e só
+remover a forma antiga após prova de uso zero nos testes e na leitura
+de casos antigos. Cada fase é publicável e reversível por si: voltar
+a fase anterior não perde caso salvo. A chave troca-sem-briga:casos:v1
+só muda de versão com esse rito registrado aqui.
 
-## Saga, CQRS e resiliencia (catalogo ESP-02)
+## Saga, CQRS e resiliência (catálogo ESP-02)
 
-Saga e outbox N/A: nao ha escrita distribuida nem evento para outro
-sistema; a unica escrita e local e sincrona. CQRS N/A justificado:
+Saga e outbox N/A: não há escrita distribuída nem evento para outro
+sistema; a única escrita é local e síncrona. CQRS N/A justificado:
 sem assimetria de leitura e escrita, o mesmo modelo puro responde a
-conferencia e ao relatorio. Timeout, retry e circuit breaker N/A sem
-chamada de rede do app; a resiliencia real e offline por service
-worker e degradacao sem JavaScript com aviso legivel. Fitness
-functions executaveis: trava estatica sem fetch e sem innerHTML,
-frescor diario das fontes e orcamento de performance no CI.
+conferência e ao relatório. Timeout, retry e circuit breaker N/A sem
+chamada de rede do app; a resiliência real é offline por service
+worker e degradação sem JavaScript com aviso legível. Fitness
+functions executáveis: trava estática sem fetch e sem innerHTML,
+frescor diário das fontes e orçamento de performance no CI.

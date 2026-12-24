@@ -1,7 +1,7 @@
-// pwa.js - selo, persistencia e sync periodico (ESP-07) como melhoria
+// pwa.js - selo, persistência e sync periódico (ESP-07) como melhoria
 // progressiva: sem suporte o app segue igual, sem erro no console e
-// sem rede nem dado da pessoa. Funcoes recebem o objeto do navegador
-// injetado para teste deterministico de cada ramo.
+// sem rede nem dado da pessoa. Funções recebem o objeto do navegador
+// injetado para teste determinístico de cada ramo.
 
 /** @param {any} nav @param {number} pendencias */
 export async function atualizarSelo(nav, pendencias) {

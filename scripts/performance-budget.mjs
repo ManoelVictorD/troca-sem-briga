@@ -3,16 +3,16 @@
 // layout shift no Chromium real. Estouro FALHA o gate. Os tetos são
 // ratchet: medidos no nascimento com margem registrada na matriz;
 // baixar o teto quando o app emagrecer, nunca subir sem registro.
-// Registro 23/12/2026 (correcao pos-cetico AUD-09): teto JS+CSS de
-// 15 para 15,5 KB gzip. A reserva metrica da fonte, necessaria para
-// CLS zero sob latencia, soma 0,13 KB gzip medidos no CSS; sem ela o
+// Registro 23/12/2026 (correção pós-cético AUD-09): teto JS+CSS de
+// 15 para 15,5 KB gzip. A reserva métrica da fonte, necessária para
+// CLS zero sob latência, soma 0,13 KB gzip medidos no CSS; sem ela o
 // CLS ao vivo passava de 0,1. O teto novo segue muito abaixo do
-// orcamento da baseline (JS inicial ate 200 KB, CSS ate 50 KB).
+// orçamento da baseline (JS inicial até 200 KB, CSS até 50 KB).
 // Registro 24/12/2026 (passada ESP-01 a ESP-07): teto JS+CSS de 15,5
-// para 16,5 KB gzip. Selo Badging, persistencia, sync periodico,
-// camadas de cascata, popover nativo, animacao de rolagem e view
+// para 16,5 KB gzip. Selo Badging, persistência, sync periódico,
+// camadas de cascata, popover nativo, animação de rolagem e view
 // transition mediram 16,1 KB gzip no CI, com CLS 0 e carregamento
-// de 669 ms. Funcionalidade real de disciplina, nao gordura: o teto
+// de 669 ms. Funcionalidade real de disciplina, não gordura: o teto
 // segue uma ordem de grandeza abaixo da baseline.
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';

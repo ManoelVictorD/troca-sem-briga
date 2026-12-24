@@ -1,6 +1,6 @@
-// Passada ESP-01 a ESP-07 de 2026-12-24: selo, persistencia e sync
-// periodico com deteccao de suporte, camadas de cascata, popover
-// nativo, animacao dirigida pela rolagem e documentos das disciplinas.
+// Passada ESP-01 a ESP-07 de 2026-12-24: selo, persistência e sync
+// periódico com detecção de suporte, camadas de cascata, popover
+// nativo, animação dirigida pela rolagem e documentos das disciplinas.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -14,7 +14,7 @@ import {
 const ler = (p) => readFileSync(join(process.cwd(), p), 'utf8');
 
 describe('ESP-07 selo de contagem (Badging API)', () => {
-  it('sem suporte nao quebra e nao promete selo', async () => {
+  it('sem suporte não quebra e não promete selo', async () => {
     expect(await atualizarSelo(null, 3)).toBe('sem-suporte');
     expect(await atualizarSelo({}, 3)).toBe('sem-suporte');
   });
@@ -25,18 +25,18 @@ describe('ESP-07 selo de contagem (Badging API)', () => {
     expect(await atualizarSelo(nav, 0)).toBe('limpo');
     expect(nav.clearAppBadge).toHaveBeenCalledTimes(1);
   });
-  it('sem clearAppBadge o zero nao quebra', async () => {
+  it('sem clearAppBadge o zero não quebra', async () => {
     const nav = { setAppBadge: vi.fn(async () => {}) };
     expect(await atualizarSelo(nav, 0)).toBe('limpo');
   });
-  it('falha da API vira erro tratado, sem excecao', async () => {
+  it('falha da API vira erro tratado, sem exceção', async () => {
     const nav = { setAppBadge: vi.fn(async () => { throw new Error('x'); }) };
     expect(await atualizarSelo(nav, 1)).toBe('erro');
   });
 });
 
 describe('ESP-07 armazenamento persistente', () => {
-  it('sem suporte, ja persistente, concedida, negada e erro', async () => {
+  it('sem suporte, já persistente, concedida, negada e erro', async () => {
     expect(await pedirPersistencia(null)).toBe('sem-suporte');
     expect(await pedirPersistencia({})).toBe('sem-suporte');
     expect(await pedirPersistencia({
@@ -64,8 +64,8 @@ describe('ESP-07 armazenamento persistente', () => {
   });
 });
 
-describe('ESP-07 sincronizacao periodica', () => {
-  it('sem API, sem permissao, registrado e erro', async () => {
+describe('ESP-07 sincronização periódica', () => {
+  it('sem API, sem permissão, registrado e erro', async () => {
     expect(await registrarSyncPeriodico(null, null)).toBe('sem-suporte');
     expect(await registrarSyncPeriodico({}, null)).toBe('sem-suporte');
     expect(await registrarSyncPeriodico(
@@ -86,7 +86,7 @@ describe('ESP-07 sincronizacao periodica', () => {
       periodicSync: { register: async () => { throw new Error('x'); } },
     }, null)).toBe('erro');
   });
-  it('service worker trata periodicsync so com shell proprio', () => {
+  it('service worker trata periodicsync só com shell próprio', () => {
     const sw = ler('public/sw.js');
     expect(sw).toContain("addEventListener('periodicsync'");
     expect(sw).toContain('regras-frescor');
@@ -101,13 +101,13 @@ describe('ESP-04 front-end moderno com fallback', () => {
     expect(css).toContain('@layer componentes {');
     expect(ler('elevacao-a11y.css')).toContain('@layer utilidades');
   });
-  it('popover nativo nao modal com botao associado', () => {
+  it('popover nativo não modal com botão associado', () => {
     const html = ler('index.html');
     expect(html).toContain('popovertarget="ajuda-duravel"');
     expect(html).toContain('id="ajuda-duravel" popover');
     expect(ler('src/styles.css')).toContain('.ajuda-popover');
   });
-  it('animacao de rolagem com supports e movimento reduzido', () => {
+  it('animação de rolagem com supports e movimento reduzido', () => {
     const css = ler('src/styles.css');
     expect(css).toContain('@supports (animation-timeline: view())');
     expect(css).toContain('animation-timeline: view();');
@@ -115,7 +115,7 @@ describe('ESP-04 front-end moderno com fallback', () => {
       .toBeLessThan(css.indexOf('animation-timeline: view();'));
     expect(css).toContain('@media (prefers-reduced-motion: no-preference)');
   });
-  it('view transition e selo ligados na fiacao com deteccao', () => {
+  it('view transition e selo ligados na fiação com detecção', () => {
     const main = ler('src/main.js');
     expect(main).toContain('startViewTransition');
     expect(main).toContain('prefers-reduced-motion: reduce');
@@ -127,29 +127,29 @@ describe('ESP-04 front-end moderno com fallback', () => {
 });
 
 describe('ESP-01 a ESP-06 documentos da passada', () => {
-  it('produto com OST, Kano nas cinco classes, CD3 e pre-mortem', () => {
+  it('produto com OST, Kano nas cinco classes, CD3 e pré-mortem', () => {
     const produto = ler('docs/PRODUTO.md');
-    for (const termo of ['Arvore de oportunidade', 'obrigatoria',
-      'desempenho', 'atrativa', 'indiferente', 'reversa', 'CD3',
-      'Pre-mortem', 'Hipotese registrada sem amostra']) {
+    for (const termo of ['Árvore de oportunidade', 'Obrigatória',
+      'Unidimensional', 'Atrativa', 'Indiferente', 'Reversa', 'CD3',
+      'Pré-mortem', 'Hipótese registrada sem amostra']) {
       expect(produto, termo).toContain(termo);
     }
   });
-  it('arquitetura, UX e dados com as praticas inseridas', () => {
+  it('arquitetura, UX e dados com as práticas inseridas', () => {
     const arq = ler('docs/architecture.md');
     for (const termo of ['Mapa de contextos', 'Topologia de times',
-      'Mudanca paralela', 'expandir, migrar, contrair']) {
+      'Mudança paralela', 'expandir, migrar, contrair']) {
       expect(arq, termo).toContain(termo);
     }
     const design = ler('docs/DESIGN.md');
     for (const termo of ['Jornada da tarefa principal',
-      'Blueprint de servico', 'Percurso cognitivo',
-      'Divulgacao progressiva', 'tree testing']) {
+      'Blueprint de serviço', 'Percurso cognitivo',
+      'Divulgação progressiva', 'tree testing']) {
       expect(design, termo).toContain(termo);
     }
     const dados = ler('docs/DICIONARIO-DE-DADOS.md');
-    for (const termo of ['Contrato de dados', 'Camada semantica',
-      'Variacao lenta tipo 2', 'Fato sem fato']) {
+    for (const termo of ['Contrato de dados', 'Camada semântica',
+      'Variação lenta tipo 2', 'Fato sem fato']) {
       expect(dados, termo).toContain(termo);
     }
     const mobile = ler('docs/MOBILE.md');

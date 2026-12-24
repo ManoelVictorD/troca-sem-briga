@@ -25,91 +25,91 @@ Métrica North Star: Conferências concluídas com veredito, prazo e texto pront
 
 Métrica de guarda: Nenhum resultado promete troca que a regra não cobre (loja física, tamanho ou cor, sem promessa) e nenhum dado sai do aparelho.
 
-## Arvore de oportunidade e solucao (OST, inserido 2026-12-20)
+## Árvore de oportunidade e solução (OST, inserido 2026-12-20)
 
-Resultado mensuravel: a pessoa sai da pagina sabendo qual regra vale
-para o caso dela, ate quando pode pedir e com o texto pronto, sem
+Resultado mensurável: a pessoa sai da página sabendo qual regra vale
+para o caso dela, até quando pode pedir e com o texto pronto, sem
 enviar dado nenhum. Oportunidades observadas no uso documentado dos
-Procons em dezembro de 2026: nao saber se o prazo e 7, 30 ou 90 dias;
-achar que a loja fisica e obrigada a trocar tamanho ou cor; nao saber
+Procons em dezembro de 2026: não saber se o prazo é 7, 30 ou 90 dias;
+achar que a loja física é obrigada a trocar tamanho ou cor; não saber
 o que levar; e desistir na primeira recusa sem saber escalar.
-Solucoes comparadas para a oportunidade principal (prazo certo):
-(1) tabela estatica de prazos, rejeitada porque nao cruza canal,
+Soluções comparadas para a oportunidade principal (prazo certo):
+(1) tabela estática de prazos, rejeitada porque não cruza canal,
 motivo, tipo e promessa; (2) calculadora de data isolada, rejeitada
-porque entrega a data sem a regra nem o texto; (3) conferencia guiada
+porque entrega a data sem a regra nem o texto; (3) conferência guiada
 regra por regra com fonte, data limite, lista e texto pronto, adotada.
-Teste de suposicao antes de construir mais: se a pessoa nao concluir
+Teste de suposição antes de construir mais: se a pessoa não concluir
 os nove passos, o gargalo aparece no passo em que ela para; limiar de
-revisao e qualquer passo que exija informacao que ela nao tem em maos
-(nota, cupom, promessa), e por isso esses passos aceitam "nao sei" e
+revisão é qualquer passo que exija informação que ela não tem em mãos
+(nota, cupom, promessa), e por isso esses passos aceitam "não sei" e
 o veredito vira "confira" em vez de travar.
 
-## Classificacao de Kano (inserido 2026-12-21)
+## Classificação de Kano (inserido 2026-12-21)
 
-Hipotese registrada sem amostra: nao ha pesquisa com usuarios nem
-coeficientes de satisfacao e insatisfacao; a classe abaixo e hipotese
-de produto a partir da dor documentada, nao resultado de par de
-perguntas funcional e disfuncional. Regra de decisao vigente:
-obrigatoria incompleta reprova lancamento; indiferente e reversa nao
+Hipótese registrada sem amostra: não há pesquisa com usuários nem
+coeficientes de satisfação e insatisfação; a classe abaixo é hipótese
+de produto a partir da dor documentada, não resultado de par de
+perguntas funcional e disfuncional. Regra de decisão vigente:
+Obrigatória incompleta reprova lançamento; Indiferente e Reversa não
 entram sem justificativa registrada.
 
-| Funcionalidade candidata | Classe Kano (hipotese) | Justificativa |
+| Funcionalidade candidata | Classe Kano (hipótese) | Justificativa |
 |---|---|---|
-| Veredito regra por regra com fonte e data | obrigatoria | Sem isso a ferramenta promete o que nao prova |
-| Data limite calculada do recebimento | obrigatoria | E a pergunta que traz a pessoa a pagina |
-| Explicar que loja fisica nao obriga tamanho ou cor | obrigatoria | Evita briga baseada em direito que nao existe |
-| Lista de conferencia do que levar | desempenho | Quanto mais completa, menos viagem perdida |
-| Texto pronto para pedir a troca | desempenho | Reduz atrito no balcao, nao decide o direito |
-| Roteiro de escalada apos recusa | desempenho | So importa para quem ja foi recusado |
-| Salvar conferencia no aparelho | atrativa | Ninguem pede, mas ajuda a acompanhar o prazo |
-| Selo de contagem no icone instalado | atrativa | Lembra das conferencias salvas sem abrir o app |
-| Exportar e importar salvos em JSON | atrativa | Protege o historico ao trocar de aparelho |
-| Conta com login e sincronizacao em nuvem | indiferente | Nao melhora a resposta e cria risco de dado |
-| Notificacao promocional de ofertas de troca | reversa | Quebra a promessa de ferramenta educativa sem venda |
-| Pedir CPF para "validar" a troca | reversa | Nenhuma regra exige; pedir afasta e expoe a pessoa |
+| Veredito regra por regra com fonte e data | Obrigatória | Sem isso a ferramenta promete o que não prova |
+| Data limite calculada do recebimento | Obrigatória | É a pergunta que traz a pessoa à página |
+| Explicar que loja física não obriga tamanho ou cor | Obrigatória | Evita briga baseada em direito que não existe |
+| Lista de conferência do que levar | Unidimensional | Quanto mais completa, menos viagem perdida |
+| Texto pronto para pedir a troca | Unidimensional | Reduz atrito no balcão, não decide o direito |
+| Roteiro de escalada após recusa | Unidimensional | Só importa para quem já foi recusado |
+| Salvar conferência no aparelho | Atrativa | Ninguém pede, mas ajuda a acompanhar o prazo |
+| Selo de contagem no ícone instalado | Atrativa | Lembra das conferências salvas sem abrir o app |
+| Exportar e importar salvos em JSON | Atrativa | Protege o histórico ao trocar de aparelho |
+| Conta com login e sincronização em nuvem | Indiferente | Não melhora a resposta e cria risco de dado |
+| Notificação promocional de ofertas de troca | Reversa | Quebra a promessa de ferramenta educativa sem venda |
+| Pedir CPF para "validar" a troca | Reversa | Nenhuma regra exige; pedir afasta e expõe a pessoa |
 
-Contagem: 12 candidatas, 3 obrigatorias, 3 de desempenho, 3 atrativas,
-1 indiferente e 2 reversas. As indiferentes e reversas ficam fora.
+Contagem: 12 candidatas, 3 Obrigatória, 3 Unidimensional, 3 Atrativa,
+1 Indiferente e 2 Reversa. As Indiferente e Reversa ficam fora.
 
-## Priorizacao CD3 (inserido 2026-12-22)
+## Priorização CD3 (inserido 2026-12-22)
 
-Custo de atraso e ordem de grandeza declarada, nao receita medida: o
-produto e gratuito e o atraso custa prazo perdido de quem usa, em
-semanas de janeiro em que o presente de Natal ainda esta dentro dos
-7, 30 ou 90 dias. Duracao e tempo ate resultado utilizavel.
+Custo de atraso é ordem de grandeza declarada, não receita medida: o
+produto é gratuito e o atraso custa prazo perdido de quem usa, em
+semanas de janeiro em que o presente de Natal ainda está dentro dos
+7, 30 ou 90 dias. Duração é tempo até resultado utilizável.
 
-| Item candidato | Custo de atraso por semana | Duracao (semanas) | CD3 |
+| Item candidato | Custo de atraso por semana | Duração (semanas) | CD3 |
 |---|---|---|---|
 | Reconferir fontes antes do vencimento de 22/03/2027 | alto: regra vencida exibida como atual | 0,5 | maior |
-| Selo e persistencia das conferencias salvas | medio: prazo salvo esquecido no aparelho | 0,5 | alto |
-| Ajuda de classificacao duravel ou nao duravel | medio: veredito "confira" por duvida evitavel | 0,25 | alto |
-| Compartilhar resumo por folha do sistema | baixo: copiar texto ja resolve | 1 | baixo |
-| Conta e sincronizacao | baixo e reversa no Kano | 4 | menor, fora |
+| Selo e persistência das conferências salvas | médio: prazo salvo esquecido no aparelho | 0,5 | alto |
+| Ajuda de classificação durável ou não durável | médio: veredito "confira" por dúvida evitável | 0,25 | alto |
+| Compartilhar resumo por folha do sistema | baixo: copiar texto já resolve | 1 | baixo |
+| Conta e sincronização | baixo e Reversa no Kano | 4 | menor, fora |
 
 Fila ordenada do maior CD3 para o menor; item de data fixa (frescor
-das fontes) e tratado pelo perfil de urgencia e nao espera a fila.
-Recalculo obrigatorio quando escopo, fonte ou prazo mudar.
+das fontes) é tratado pelo perfil de urgência e não espera a fila.
+Recálculo obrigatório quando escopo, fonte ou prazo mudar.
 
-## Pre-mortem (inserido 2026-12-23)
+## Pré-mortem (inserido 2026-12-23)
 
-Premissa: e fevereiro de 2027 e o Troca Sem Briga falhou de forma
-espetacular, a ponto de ninguem confiar nele. Causas plausiveis,
-agrupadas, com mitigacao, sinal precoce e dono:
+Premissa: é fevereiro de 2027 e o Troca Sem Briga falhou de forma
+espetacular, a ponto de ninguém confiar nele. Causas plausíveis,
+agrupadas, com mitigação, sinal precoce e dono:
 
-| Causa da falha | Mitigacao vigente | Sinal precoce | Dono |
+| Causa da falha | Mitigação vigente | Sinal precoce | Dono |
 |---|---|---|---|
-| Regra de Procon mudou e a pagina seguiu afirmando a antiga | validade declarada e workflow diario de frescor que reprova vencido | alerta de frescor vermelho | manutencao do repo |
-| Pessoa entendeu o veredito como garantia e brigou na loja | texto declara ferramenta educativa, sem vinculo e sem decidir pela loja, em toda tela de resultado | relato de recusa com veredito na mao | produto |
-| Contagem de dias errada por um dia no limite | nucleo puro com teste de fronteira nos dias 7, 30 e 90 | teste de fronteira vermelho | nucleo de regras |
-| Conferencia salva sumiu ao limpar o navegador | exportacao em JSON e pedido de armazenamento persistente ao salvar | relato de historico perdido | PWA |
-| Loja usou o texto pronto como ameaca e endureceu | texto educado, sem ameaca, com pedido de protocolo | retorno de loja ou Procon | produto |
+| Regra de Procon mudou e a página seguiu afirmando a antiga | validade declarada e workflow diário de frescor que reprova vencido | alerta de frescor vermelho | manutenção do repo |
+| Pessoa entendeu o veredito como garantia e brigou na loja | texto declara ferramenta educativa, sem vínculo e sem decidir pela loja, em toda tela de resultado | relato de recusa com veredito na mão | produto |
+| Contagem de dias errada por um dia no limite | núcleo puro com teste de fronteira nos dias 7, 30 e 90 | teste de fronteira vermelho | núcleo de regras |
+| Conferência salva sumiu ao limpar o navegador | exportação em JSON e pedido de armazenamento persistente ao salvar | relato de histórico perdido | PWA |
+| Loja usou o texto pronto como ameaça e endureceu | texto educado, sem ameaça, com pedido de protocolo | retorno de loja ou Procon | produto |
 
-## Feature toggles, preco e idiomas (catalogo ESP-01)
+## Feature toggles, preço e idiomas (catálogo ESP-01)
 
-Sem feature toggle de lancamento ou experimento: nao ha servidor nem
-amostra para experimento, e o parametro exemplo=1 e demonstracao
-deterministica dos gates, nao interruptor de funcionalidade. Se um
-toggle nascer, nasce com tipo, dono, prazo de remocao e teste nos dois
-estados. Precificacao N/A: gratuito por decisao, sem venda. Idiomas
-N/A alem do pt-BR: a regra e do Codigo de Defesa do Consumidor
+Sem feature toggle de lançamento ou experimento: não há servidor nem
+amostra para experimento, e o parâmetro exemplo=1 é demonstração
+determinística dos gates, não interruptor de funcionalidade. Se um
+toggle nascer, nasce com tipo, dono, prazo de remoção e teste nos dois
+estados. Precificação N/A: gratuito por decisão, sem venda. Idiomas
+N/A além do pt-BR: a regra é do Código de Defesa do Consumidor
 brasileiro e traduzir sem fonte local induziria erro.

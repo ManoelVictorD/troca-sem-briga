@@ -44,8 +44,8 @@ Sem banco de dados próprio, índice de consulta quente e N+1 são
 superfície inexistente. O teste de carga, onde existe, cobra p95 e
 p99 além do erro.
 
-Registro 24/12/2026: teto JS+CSS de 15,5 para 16,5 KB gzip apos a
-passada ESP-01 a ESP-07 medir 16,1 KB no CI (selo, persistencia, sync
-periodico, camadas CSS, popover, animacao de rolagem e view
-transition), CLS 0 e carregamento de 669 ms. O orcamento da baseline
-segue JS inicial ate 200 KB e CSS ate 50 KB gzip.
+Registro 24/12/2026: teto JS+CSS de 15,5 para 16,5 KB gzip após a
+passada ESP-01 a ESP-07 medir 16,1 KB no CI (selo, persistência, sync
+periódico, camadas CSS, popover, animação de rolagem e view
+transition), CLS 0 e carregamento de 669 ms. O orçamento da baseline
+segue JS inicial até 200 KB e CSS até 50 KB gzip.

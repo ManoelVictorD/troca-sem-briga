@@ -51,63 +51,63 @@ Carregando (skeleton com aria-busy no boot e na importação, sem salto de layou
 
 ## Jornada da tarefa principal (inserido 2026-12-22)
 
-Ator: quem ganhou o presente e quer trocar sem briga. Cenario: em
-casa ou ja na loja, celular na mao, nota talvez perdida. Expectativa:
-saber se tem direito, ate quando e o que dizer. Pensamentos e emocoes
-abaixo sao hipotese marcada como hipotese, nao pesquisa.
+Ator: quem ganhou o presente e quer trocar sem briga. Cenário: em
+casa ou já na loja, celular na mão, nota talvez perdida. Expectativa:
+saber se tem direito, até quando e o que dizer. Pensamentos e emoções
+abaixo são hipótese marcada como hipótese, não pesquisa.
 
-| Fase | Acao | Pensamento e emocao (hipotese) | Dor e oportunidade |
+| Fase | Ação | Pensamento e emoção (hipótese) | Dor e oportunidade |
 |---|---|---|---|
-| Chegada | Le os carimbos 7, 30 e 90 | "O meu caso e qual desses?" alivio por ver os tres | Dor: juridiquês. Oportunidade: carimbo em linguagem comum, dono design |
-| Conferencia | Responde os nove passos | "Nao sei se e duravel" inseguranca | Dor: classificacao. Oportunidade: ajuda no passo 3, dono UX |
-| Veredito | Le vale-troca e fita do prazo | "Ainda da tempo" ou "perdi o prazo" | Dor: data abstrata. Oportunidade: fita com marcos, dono design |
-| Preparo | Copia texto pronto e confere a lista | "Vou falar isso sem brigar" confianca | Dor: medo do balcao. Oportunidade: texto educado, dono produto |
-| Balcao | Pede a troca com protocolo | tensao ate a resposta da loja | Dor: recusa. Oportunidade: roteiro de escalada, dono produto |
-| Depois | Salva a conferencia | "Fica guardado se eu precisar" | Dor: esquecer o prazo. Oportunidade: selo no icone, dono PWA |
+| Chegada | Lê os carimbos 7, 30 e 90 | "O meu caso é qual desses?" alívio por ver os três | Dor: juridiquês. Oportunidade: carimbo em linguagem comum, dono design |
+| Conferência | Responde os nove passos | "Não sei se é durável" insegurança | Dor: classificação. Oportunidade: ajuda no passo 3, dono UX |
+| Veredito | Lê vale-troca e fita do prazo | "Ainda dá tempo" ou "perdi o prazo" | Dor: data abstrata. Oportunidade: fita com marcos, dono design |
+| Preparo | Copia texto pronto e confere a lista | "Vou falar isso sem brigar" confiança | Dor: medo do balcão. Oportunidade: texto educado, dono produto |
+| Balcão | Pede a troca com protocolo | tensão até a resposta da loja | Dor: recusa. Oportunidade: roteiro de escalada, dono produto |
+| Depois | Salva a conferência | "Fica guardado se eu precisar" | Dor: esquecer o prazo. Oportunidade: selo no ícone, dono PWA |
 
-## Blueprint de servico (inserido 2026-12-23)
+## Blueprint de serviço (inserido 2026-12-23)
 
-Linha de interacao: a pessoa responde, le o veredito, copia o texto e
-pede a troca na loja. Acoes visiveis da organizacao: a pagina mostra
+Linha de interação: a pessoa responde, lê o veredito, copia o texto e
+pede a troca na loja. Ações visíveis da organização: a página mostra
 regra com fonte e data, lista, texto pronto e escalada. Linha de
-visibilidade: abaixo dela, o nucleo puro calcula prazo e veredito, o
-validador saneia a entrada e a guarda local salva so no aparelho.
-Linha de interacao interna: processos de apoio sao o workflow diario
-de frescor das fontes, o CI com gates e a sincronizacao periodica do
-shell. Evidencia em cada ponto de contato: carimbos no topo, vale-
+visibilidade: abaixo dela, o núcleo puro calcula prazo e veredito, o
+validador saneia a entrada e a guarda local salva só no aparelho.
+Linha de interação interna: processos de apoio são o workflow diário
+de frescor das fontes, o CI com gates e a sincronização periódica do
+shell. Evidência em cada ponto de contato: carimbos no topo, vale-
 troca com fita, fonte e data em cada regra, toast ao salvar e selo no
-icone instalado. Falha de bastidor ligada ao passo visivel: fonte
+ícone instalado. Falha de bastidor ligada ao passo visível: fonte
 vencida reprova o frescor antes de virar regra errada na tela.
 
 ## Percurso cognitivo (inserido 2026-12-21)
 
 Primeira vez, passo a passo: (1) chegada, a pessoa tenta o resultado
-certo porque os carimbos nomeiam os tres prazos e o botao diz
-"Conferir meu caso"; percebe a acao pela navegacao e pela trilha
-numerada; associa acao ao resultado pelo titulo em pergunta; ve
-progresso pelos discos numerados. (2) Passos 1 a 3, opcoes em
-linguagem de balcao, com ajuda de classificacao no passo 3: falha
-registrada antes era nao saber duravel ou nao duravel, corrigida com
-ajuda em popover e opcao "nao sei" que nao trava. (3) Data do
-recebimento, ajuda explica defeito oculto: associacao correta porque
-a ajuda esta sob o campo. (4) Nota, embalagem e promessa aceitam "nao
-sei": progresso visivel sem beco. (5) Resultado, vale-troca primeiro,
-regra por regra depois: a pessoa ve o desfecho antes do detalhe.
-Falha restante conhecida: quem chega pela loja fisica esperando
-obrigacao le "acordo" como derrota; o texto do veredito nomeia o
+certo porque os carimbos nomeiam os três prazos e o botão diz
+"Conferir meu caso"; percebe a ação pela navegação e pela trilha
+numerada; associa ação ao resultado pelo título em pergunta; vê
+progresso pelos discos numerados. (2) Passos 1 a 3, opções em
+linguagem de balcão, com ajuda de classificação no passo 3: falha
+registrada antes era não saber durável ou não durável, corrigida com
+ajuda em popover e opção "não sei" que não trava. (3) Data do
+recebimento, ajuda explica defeito oculto: associação correta porque
+a ajuda está sob o campo. (4) Nota, embalagem e promessa aceitam "não
+sei": progresso visível sem beco. (5) Resultado, vale-troca primeiro,
+regra por regra depois: a pessoa vê o desfecho antes do detalhe.
+Falha restante conhecida: quem chega pela loja física esperando
+obrigação lê "acordo" como derrota; o texto do veredito nomeia o
 caminho de acordo na primeira frase para corrigir a leitura.
 
-## Divulgacao progressiva e arquitetura da informacao (2026-12-19 e 2026-12-20)
+## Divulgação progressiva e arquitetura da informação (2026-12-19 e 2026-12-20)
 
-Nivel 1, tela inicial: carimbos, pergunta dos nove passos e botao de
-conferir. Nivel 2, atras de controle rotulado ou depois do veredito:
-ajuda de classificacao no passo 3, regra por regra com fonte, lista de
-conferencia, texto pronto, escalada, salvos e fontes. Nenhum terceiro
-nivel. Card sorting e tree testing como protocolo registrado, sem
-amostra inventada: agrupamento esperado dos rotulos (conferir, salvos,
-fontes) conferido por leitura de mesa contra a navegacao real; tarefas
+Nível 1, tela inicial: carimbos, pergunta dos nove passos e botão de
+conferir. Nível 2, atrás de controle rotulado ou depois do veredito:
+ajuda de classificação no passo 3, regra por regra com fonte, lista de
+conferência, texto pronto, escalada, salvos e fontes. Nenhum terceiro
+nível. Card sorting e tree testing como protocolo registrado, sem
+amostra inventada: agrupamento esperado dos rótulos (conferir, salvos,
+fontes) conferido por leitura de mesa contra a navegação real; tarefas
 de tree testing definidas para quando houver participantes: "onde
-vejo ate quando posso trocar?", "onde ficam minhas conferencias?" e
+vejo até quando posso trocar?", "onde ficam minhas conferências?" e
 "de onde vem a regra dos 7 dias?", medindo sucesso, diretividade e
-tempo, com limiar de revisao se a primeira escolha nao for a secao
-certa. Ate haver amostra, o resultado e hipotese, nao validacao.
+tempo, com limiar de revisão se a primeira escolha não for a seção
+certa. Até haver amostra, o resultado é hipótese, não validação.

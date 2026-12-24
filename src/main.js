@@ -65,12 +65,12 @@ function preencherFormulario(entrada) {
 
 function consultar(entrada) {
   // View Transitions no mesmo documento como melhoria progressiva:
-  // sem suporte ou com movimento reduzido, a troca e instantanea.
+  // sem suporte ou com movimento reduzido, a troca é instantânea.
   const doc = /** @type {any} */ (document);
   const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (typeof doc.startViewTransition === 'function' && !reduzido) {
     const transicao = doc.startViewTransition(() => aplicarConsulta(entrada));
-    // Transicao abortada nao e erro da pessoa nem do app: sem isto a
+    // Transição abortada não é erro da pessoa nem do app: sem isto a
     // promessa rejeitada suja o console (baseline A39).
     transicao.ready.catch(() => {});
     transicao.updateCallbackDone.catch(() => {});
@@ -101,8 +101,8 @@ function aplicarConsulta(entrada) {
       if (r.ok) {
         renderizarSalvos();
         toast('Conferência salva neste aparelho.');
-        // Persistencia pedida no gesto de salvar: se o navegador
-        // negar, avisa que exportar e o que guarda o historico.
+        // Persistência pedida no gesto de salvar: se o navegador
+        // negar, avisa que exportar é o que guarda o histórico.
         pedirPersistencia(navigator.storage).then((estado) => {
           if (estado === 'negada') {
             toast('Salvo. Este navegador pode apagar dados locais sob pressão de espaço: exporte para guardar.');
@@ -141,7 +141,7 @@ function mostrarErroSalvos(mensagem) {
 function renderizarSalvos() {
   const destino = $('lista-salvos');
   const casos = lerCasos(window.localStorage);
-  // Selo do icone instalado com a contagem real de salvos; zero limpa.
+  // Selo do ícone instalado com a contagem real de salvos; zero limpa.
   atualizarSelo(/** @type {any} */ (navigator), casos.length);
   destino.replaceChildren(montarSalvos(document, casos, {
     onAbrir: (caso) => {

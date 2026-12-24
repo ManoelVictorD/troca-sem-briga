@@ -85,11 +85,11 @@ self.addEventListener('fetch', (event) => {
   }).catch(() => caches.match(request, { ignoreSearch: true }).then((cached) => cached ?? caches.match('./index.html'))));
 });
 
-// Sincronizacao periodica (ESP-07, 2026-12-24): atualiza shell e
+// Sincronização periódica (ESP-07, 2026-12-24): atualiza shell e
 // manifesto no cache para a regra estar fresca ao abrir, com limite
-// de duas requisicoes proprias e nenhum dado da pessoa. O registro
-// pede minInterval de 24 horas como piso, nunca promessa de horario;
-// sem a API ou sem permissao, a atualizacao ao abrir segue valendo.
+// de duas requisições próprias e nenhum dado da pessoa. O registro
+// pede minInterval de 24 horas como piso, nunca promessa de horário;
+// sem a API ou sem permissão, a atualização ao abrir segue valendo.
 self.addEventListener('periodicsync', (event) => {
   if (event.tag !== 'regras-frescor') return;
   event.waitUntil(

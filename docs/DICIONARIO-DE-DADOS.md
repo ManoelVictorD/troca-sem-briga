@@ -4,42 +4,42 @@ As regras em `src/lib/dados.js` declaram aqui: nome da regra, fonte nomeada (Pro
 
 ## Contrato de dados (inserido 2026-12-19)
 
-Contrato executavel por teste, sem warehouse: cada regra em
+Contrato executável por teste, sem warehouse: cada regra em
 src/lib/dados.js declara fonte nomeada, dataFonte e o conjunto declara
 atualizadoEm e validoAte em FRESCOR; o teste de frescor e o workflow
-diario reprovam divergencia ou vencimento. Dono do contrato: nucleo de
-regras. SLA de frescor: reconferencia antes de 22/03/2027. Caso salvo
-tem contrato proprio: chave troca-sem-briga:casos:v1, no maximo 20
+diário reprovam divergência ou vencimento. Dono do contrato: núcleo de
+regras. SLA de frescor: reconferência antes de 22/03/2027. Caso salvo
+tem contrato próprio: chave troca-sem-briga:casos:v1, no máximo 20
 casos, entrada normalizada por validators.js na leitura e na escrita,
-texto truncado, sem CPF, senha ou cartao; importacao acima de 200 mil
-caracteres e recusada e arquivo fora do formato e descartado.
+texto truncado, sem CPF, senha ou cartão; importação acima de 200 mil
+caracteres é recusada e arquivo fora do formato é descartado.
 
-## Camada semantica de metricas (inserido 2026-12-21)
+## Camada semântica de métricas (inserido 2026-12-21)
 
-Definicao unica versionada, consumida pela tela, pelo relatorio e
-pela exportacao sem recalculo divergente: conferencia concluida e o
-veredito exibido com prazo e texto pronto; pendencia do selo e o
-numero de conferencias salvas no aparelho; prazo restante e dias
-corridos da data de hoje ate a data limite calculada pelo nucleo.
-Entidade: conferencia. Dimensoes: canal, motivo, tipo de produto e
-veredito. Agregacao: contagem simples local, sem telemetria de
-terceiros. Dono: produto. Dashboard e BI externos N/A: nao ha coleta,
-logo nao ha metrica de uso real para publicar sem inventar numero.
+Definição única versionada, consumida pela tela, pelo relatório e
+pela exportação sem recálculo divergente: conferência concluída é o
+veredito exibido com prazo e texto pronto; pendência do selo é o
+número de conferências salvas no aparelho; prazo restante é dias
+corridos da data de hoje até a data limite calculada pelo núcleo.
+Entidade: conferência. Dimensões: canal, motivo, tipo de produto e
+veredito. Agregação: contagem simples local, sem telemetria de
+terceiros. Dono: produto. Dashboard e BI externos N/A: não há coleta,
+logo não há métrica de uso real para publicar sem inventar número.
 
-## Modelo dimensional, variacao lenta e fato sem fato (2026-12-20, 2026-12-22 e 2026-12-23)
+## Modelo dimensional, variação lenta e fato sem fato (2026-12-20, 2026-12-22 e 2026-12-23)
 
-Sem warehouse nem BI, a modelagem dimensional fisica e N/A por
-superficie inexistente; o modelo logico que governa o dado local e
-este: grao da conferencia e uma linha por caso avaliado; dimensoes
-desnormalizadas sao canal, motivo, tipo e situacao, com rotulos em
-ROTULOS_OPCAO. Variacao lenta tipo 2 aplicada onde o historico
-importa de verdade, nas regras: cada versao da regra guarda fonte,
-dataFonte e vigencia do conjunto (atualizadoEm ate validoAte); regra
-nova abre vigencia nova sem apagar a anterior do historico do repo, e
-o veredito cita a fonte vigente na data da conferencia. Fato sem fato
-aplicado a cobertura: a combinacao canal por motivo por tipo sem
-medida numerica e a tabela de cobertura que responde o que nao tem
-regra de obrigacao, como loja fisica com arrependimento, sem inventar
-medida artificial; ausencia de obrigacao e informacao, nao linha
-perdida. Unicidade e reconciliacao provadas por teste do nucleo:
-mesma entrada, mesmo veredito, em tela, relatorio e exportacao.
+Sem warehouse nem BI, a modelagem dimensional física é N/A por
+superfície inexistente; o modelo lógico que governa o dado local é
+este: grão da conferência é uma linha por caso avaliado; dimensões
+desnormalizadas são canal, motivo, tipo e situação, com rótulos em
+ROTULOS_OPCAO. Variação lenta tipo 2 aplicada onde o histórico
+importa de verdade, nas regras: cada versão da regra guarda fonte,
+dataFonte e vigência do conjunto (atualizadoEm até validoAte); regra
+nova abre vigência nova sem apagar a anterior do histórico do repo, e
+o veredito cita a fonte vigente na data da conferência. Fato sem fato
+aplicado à cobertura: a combinação canal por motivo por tipo sem
+medida numérica é a tabela de cobertura que responde o que não tem
+regra de obrigação, como loja física com arrependimento, sem inventar
+medida artificial; ausência de obrigação é informação, não linha
+perdida. Unicidade e reconciliação provadas por teste do núcleo:
+mesma entrada, mesmo veredito, em tela, relatório e exportação.
