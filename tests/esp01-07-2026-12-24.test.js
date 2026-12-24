@@ -131,7 +131,7 @@ describe('ESP-01 a ESP-06 documentos da passada', () => {
     const produto = ler('docs/PRODUTO.md');
     for (const termo of ['Arvore de oportunidade', 'obrigatoria',
       'desempenho', 'atrativa', 'indiferente', 'reversa', 'CD3',
-      'Pre-mortem', 'hipotese registrada sem amostra']) {
+      'Pre-mortem', 'Hipotese registrada sem amostra']) {
       expect(produto, termo).toContain(termo);
     }
   });
