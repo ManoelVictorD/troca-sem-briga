@@ -4,6 +4,10 @@
 
 Site: https://manoelvictord.github.io/troca-sem-briga/
 
+![Tela de resultado do Troca Sem Briga no computador: veredito dentro do prazo para pedir a troca ou a devolução, fita do prazo de 7 dias do recebimento até o limite e a explicação regra por regra com fonte e data](public/screenshots/resultado-desktop.png)
+
+![A mesma tela de resultado do Troca Sem Briga no celular, com o veredito, a fita do prazo e as regras citadas em coluna única](public/screenshots/resultado-mobile.png)
+
 ## O que ele faz
 
 - **Conferência guiada 100% local e offline:** onde comprou (internet, fora da loja ou loja física), motivo (tamanho, cor ou gosto, ou defeito), tipo do produto (durável ou não durável), data do recebimento, nota ou cupom, embalagem, promessa de troca da loja e situação com a loja.
