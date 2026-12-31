@@ -1,7 +1,7 @@
 {
   "description": "Verificação guiada e 100% local da troca de presente: arrependimento em 7 dias fora da loja, defeito em 30 dias (não durável) ou 90 dias (durável), loja física sem obrigação por tamanho ou cor e promessa de troca que obriga, com fonte e data em cada regra, lista de conferência e texto pronto. PWA offline, tudo local, sem pedir senha, ferramenta educativa.",
   "devDependencies": {
-    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/core": "^10.2.0",
     "@stryker-mutator/vitest-runner": "^10.1.1",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
