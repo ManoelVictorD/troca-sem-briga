@@ -13,3 +13,13 @@
   nenhum compartilhamento com terceiros.
 - **Direitos:** apagar os dados locais do navegador encerra o
   tratamento local; dúvidas pelo canal do SECURITY.md.
+
+## Dano por tratamento de dado pessoal (LGPD, art. 42), fronteira de 2027-01-01
+
+As respostas da conferência moram no localStorage do aparelho e
+nenhum controlador ou operador as recebe: não há envio, conta nem
+consulta a benefício. Sem tratamento por terceiro, o mapa de
+responsabilidade do art. 42 não tem operação para mapear; N/A por
+superfície inexistente. O gatilho é explícito: sincronizar
+conferências ou mandar o texto para a loja cria operador, e aí mapa,
+canal de dano e prova preservada nascem antes do primeiro envio.

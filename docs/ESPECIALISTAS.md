@@ -170,3 +170,19 @@ inexistente justificada.
 | ESP-06 Dados/BI | PASSA | Contrato de dados executável por teste de frescor, camada semântica com definição única das métricas locais e modelo lógico dimensional com variação lenta tipo 2 nas regras e fato sem fato na cobertura canal por motivo por tipo, em docs/DICIONARIO-DE-DADOS.md; warehouse físico N/A sem coleta nem BI |
 | ESP-07 Mobile/PWA | PASSA | Selo Badging com contagem real de salvos e detecção, persistência pedida ao salvar com aviso se negada, sincronização periódica com permissão consultada e piso de 24 horas, shortcuts e screenshots ativos; share_target N/A pelo vetor de forja e fila Background Sync N/A sem escrita para servidor, em docs/MOBILE.md e src/lib/pwa.js com teste |
 - Correção da varredura semanal de 28/12/2026 (frente B): captura real da interface embutida no README com texto alternativo descritivo, conferidos os caminhos das imagens; detector de sinais de padrão de IA rerodado onde aplicável, design e conteúdo aprovado preservados.
+
+## Passada ESP-08 a ESP-14 de 2027-01-01 (A204)
+
+Em 2027-01-01, sobre a base 4df3d3789ebe, as sete práticas da A204 foram aplicadas à verificação guiada de troca e devolução de presente, com prazo de 7, 30 ou 90 dias conforme o caso. Veredito por disciplina, com a evidência ao lado.
+
+| Disciplina | Veredito | Evidência |
+| --- | --- | --- |
+| ESP-08 desktop | N/A | sem app desktop; busca de webview só acha script de lint e de links |
+| ESP-09 IoT | N/A | nenhum dispositivo nem firmware; conferência roda no navegador |
+| ESP-10 cloud e SRE | N/A | PWA local estático, 0 processos residentes, decisão em docs/SLO.md |
+| ESP-11 ofensiva | N/A | página nunca pede senha nem cria conta; nada para bloquear |
+| ESP-12 defensiva e AppSec | PASSA | docs/REVISAO-DESENHO-SEGURANCA.md, PW.2 sobre listas fechadas e texto livre com teto |
+| ESP-13 privacidade e LGPD | N/A | respostas só no localStorage, fronteira em PRIVACY.md |
+| ESP-14 QA | PASSA | teste de ramificações de prazoAplicavel, sete caminhos incluindo dias nulos |
+
+Decisão exercitada no ESP-14: prazoAplicavel em src/lib/regras.js, que escolhe entre arrependimento, promessa, indefinido, acordo e defeito. Cobertura de ramificações mede alcance do teste, nunca prova de correção nem de requisito presente; ramificação não exercitada desta decisão: nenhuma conhecida após a passada.
